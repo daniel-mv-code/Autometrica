@@ -1,5 +1,3 @@
-
-
 CREATE TABLE talleres (
     id              SERIAL PRIMARY KEY,      
     nombre          VARCHAR(100) NOT NULL,
@@ -193,11 +191,11 @@ CREATE INDEX idx_mensajes_no_leidos ON mensajes(taller_id, leido) WHERE leido = 
 
 CREATE INDEX idx_usuarios_correo ON usuarios(correo);
 
-INSERT INTO talleres (nombre, nit, telefono, correo, direccion, ciudad)
+INSERT INTO talleres (nombre, codigo_unico, nit, telefono, correo, direccion, ciudad)
 VALUES
-    ('AutoTecnik Bogotá',   '900123456-1', '+57 601 234 5678', 'admin@autotecnik.com', 'Calle 80 # 45-20', 'Bogotá'),
-    ('Taller Central S.A.', '800987654-2', '+57 4 321 0987',   'info@tallercentral.com', 'Av. El Poblado # 10-15', 'Medellín'),
-    ('InyeCore Motores',    '700111222-3', '+57 2 567 8901',   'soporte@inyecore.com', 'Carrera 9 # 12-34', 'Cali');
+    ('AutoTecnik Bogotá',   'TALL-001', '900123456-1', '+57 601 234 5678', 'admin@autotecnik.com', 'Calle 80 # 45-20', 'Bogotá'),
+    ('Taller Central S.A.', 'TALL-002', '800987654-2', '+57 4 321 0987',   'info@tallercentral.com', 'Av. El Poblado # 10-15', 'Medellín'),
+    ('InyeCore Motores',    'TALL-003', '700111222-3', '+57 2 567 8901',   'soporte@inyecore.com', 'Carrera 9 # 12-34', 'Cali');
 
 INSERT INTO usuarios (taller_id, nombre_completo, correo, contrasena_hash, rol, telefono)
 VALUES
@@ -453,4 +451,3 @@ JOIN clientes c ON v.cliente_id = c.id
 JOIN usuarios u ON c.usuario_id = u.id
 WHERE u.correo = 'luis.r@correo.com'
 AND v.activo = TRUE;
-
