@@ -44,7 +44,7 @@ export default function CitasCliente() {
   });
 
   useEffect(() => {
-    cargarDatos();
+    void cargarDatos();
   }, []);
 
   async function cargarDatos() {
@@ -96,7 +96,7 @@ export default function CitasCliente() {
         fecha_cita: '',
         motivo: 'Mantenimiento Preventivo / Cambio de Aceite',
       }));
-      cargarDatos();
+      await cargarDatos();
     } catch (err) {
       alert('Error al agendar cita: ' + (err.message || 'Verifica los campos'));
     }
@@ -106,7 +106,7 @@ export default function CitasCliente() {
     if (window.confirm('¿Estás seguro de que deseas cancelar esta cita agendada?')) {
       try {
         await actualizarCita(id, { estado: 'Cancelada' });
-        cargarDatos();
+        await cargarDatos();
       } catch (err) {
         alert('Error al cancelar cita: ' + (err.message || 'Error del servidor'));
       }

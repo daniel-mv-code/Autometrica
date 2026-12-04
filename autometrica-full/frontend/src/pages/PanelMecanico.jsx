@@ -48,7 +48,7 @@ export default function PanelMecanico() {
   });
 
   useEffect(() => {
-    cargarDatos();
+    void cargarDatos();
   }, []);
 
   async function cargarDatos() {
@@ -112,7 +112,7 @@ export default function PanelMecanico() {
         tiempo_estimado_min: 60,
         mecanico_id: mecanicos.length > 0 ? mecanicos[0].id : '',
       });
-      cargarDatos();
+      await cargarDatos();
     } catch (err) {
       alert('Error al guardar el servicio: ' + (err.response?.data?.detail || err.message));
     } finally {

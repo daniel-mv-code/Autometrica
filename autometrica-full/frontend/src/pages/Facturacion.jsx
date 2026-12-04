@@ -53,7 +53,7 @@ export default function Facturacion() {
   });
 
   useEffect(() => {
-    cargarDatos();
+    void cargarDatos();
   }, []);
 
   async function cargarDatos() {
@@ -181,7 +181,7 @@ export default function Facturacion() {
       await crearPresupuesto(payload);
       alert('¡Cotización por partes generada con éxito y enviada al cliente para su aprobación!');
       setModalPresupuesto(false);
-      cargarDatos();
+      await cargarDatos();
     } catch (err) {
       alert('Error al generar cotización: ' + (err.response?.data?.detail || err.message));
     }
@@ -210,7 +210,7 @@ export default function Facturacion() {
         estado: 'Pendiente',
       });
       alert('Factura emitida correctamente.');
-      cargarDatos();
+      await cargarDatos();
     } catch (err) {
       alert('Error al generar factura');
     }
@@ -237,7 +237,7 @@ export default function Facturacion() {
       await registrarPagoManual(facturaSeleccionada.id, formPago);
       alert(`Pago de $${Number(formPago.monto_pagado).toLocaleString()} registrado exitosamente.`);
       setModalPago(false);
-      cargarDatos();
+      await cargarDatos();
     } catch (err) {
       alert('Error al registrar el pago manual.');
     }

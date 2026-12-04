@@ -12,7 +12,7 @@ export default function AuditLog() {
   const [cargando, setCargando] = useState(true);
 
   useEffect(() => {
-    cargarAuditLogs();
+    void cargarAuditLogs();
   }, []);
 
   async function cargarAuditLogs() {
@@ -39,7 +39,7 @@ export default function AuditLog() {
         ip_origen: import.meta.env.VITE_AUDIT_DEFAULT_IP || window.location.hostname || 'localhost',
       });
       alert('Evento de auditoría registrado con éxito.');
-      cargarAuditLogs();
+      await cargarAuditLogs();
     } catch (err) {
       alert('Error al registrar evento de auditoría');
     }

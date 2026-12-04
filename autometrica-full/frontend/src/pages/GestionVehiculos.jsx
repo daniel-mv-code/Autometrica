@@ -31,7 +31,7 @@ export default function GestionVehiculos() {
   });
 
   useEffect(() => {
-    cargarDatos();
+    void cargarDatos();
   }, []);
 
   async function cargarDatos() {
@@ -96,7 +96,7 @@ export default function GestionVehiculos() {
         activo: true,
       });
       alert('¡Vehículo registrado exitosamente con Marca, Modelo y Año!');
-      cargarDatos();
+      await cargarDatos();
     } catch (err) {
       alert('Error al registrar vehículo: ' + (err.response?.data?.detail || err.message || 'Verifica los datos'));
     } finally {

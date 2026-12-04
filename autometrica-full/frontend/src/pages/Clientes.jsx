@@ -13,7 +13,7 @@ export default function Clientes() {
   const [error, setError] = useState('');
 
   useEffect(() => {
-    cargarClientes();
+    void cargarClientes();
   }, []);
 
   async function cargarClientes() {

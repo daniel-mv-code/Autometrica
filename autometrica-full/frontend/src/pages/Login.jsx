@@ -34,7 +34,7 @@ export default function Login() {
         console.warn('Error al cargar lista de talleres:', e);
       }
     }
-    cargarTalleres();
+    void cargarTalleres();
   }, []);
 
   async function handleSubmit(e) {

@@ -45,7 +45,7 @@ export default function RegistroMecanico() {
         console.warn('Error al cargar talleres:', e);
       }
     }
-    cargarTalleres();
+    void cargarTalleres();
   }, []);
 
   function handleChange(e) {

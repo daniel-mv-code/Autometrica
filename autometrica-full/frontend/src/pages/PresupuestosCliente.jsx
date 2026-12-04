@@ -13,7 +13,7 @@ export default function PresupuestosCliente() {
   const [presupuestoSeleccionado, setPresupuestoSeleccionado] = useState(null);
 
   useEffect(() => {
-    cargarPresupuestos();
+    void cargarPresupuestos();
   }, []);
 
   async function cargarPresupuestos() {

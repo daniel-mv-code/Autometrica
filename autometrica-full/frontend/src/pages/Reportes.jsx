@@ -35,7 +35,7 @@ export default function Reportes() {
         setCargando(false);
       }
     }
-    cargarReportes();
+    void cargarReportes();
   }, []);
 
   // Mapeo de vehículos

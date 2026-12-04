@@ -26,7 +26,7 @@ export default function Historial() {
   const [ordenSeleccionada, setOrdenSeleccionada] = useState(null);
 
   useEffect(() => {
-    cargarDatos();
+    void cargarDatos();
   }, []);
 
   const cargarDatos = async () => {

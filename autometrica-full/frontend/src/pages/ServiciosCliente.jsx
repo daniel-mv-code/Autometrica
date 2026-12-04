@@ -26,7 +26,7 @@ export default function ServiciosCliente() {
   const [comentario, setComentario] = useState('');
 
   useEffect(() => {
-    cargarOrdenes();
+    void cargarOrdenes();
   }, []);
 
   async function cargarOrdenes() {
@@ -59,7 +59,7 @@ export default function ServiciosCliente() {
       });
       alert(`¡Gracias por tu calificación de ${estrellas} estrellas! Tu feedback ha sido guardado exitosamente en el sistema.`);
       setModalCalificacion(false);
-      cargarOrdenes();
+      await cargarOrdenes();
     } catch (err) {
       alert('Error al registrar calificación');
     }

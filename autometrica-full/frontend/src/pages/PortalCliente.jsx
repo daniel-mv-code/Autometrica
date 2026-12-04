@@ -37,7 +37,7 @@ export default function PortalCliente() {
   });
 
   useEffect(() => {
-    cargarDatosCliente();
+    void cargarDatosCliente();
   }, []);
 
   async function cargarDatosCliente() {
@@ -90,7 +90,7 @@ export default function PortalCliente() {
         kilometraje_actual: 0,
         cliente_id: usuario?.id || 1,
       });
-      cargarDatosCliente();
+      await cargarDatosCliente();
     } catch (err) {
       alert('Error al guardar vehículo: ' + (err.response?.data?.detail || err.message || 'Verifica los datos'));
     }
@@ -104,7 +104,7 @@ export default function PortalCliente() {
       if (presupuestoSeleccionado && presupuestoSeleccionado.id === id) {
         setPresupuestoSeleccionado({ ...presupuestoSeleccionado, estado: nuevoEstado });
       }
-      cargarDatosCliente();
+      await cargarDatosCliente();
     } catch (err) {
       alert('Error al actualizar el presupuesto');
     }
@@ -133,7 +133,7 @@ export default function PortalCliente() {
       });
       alert(`¡Gracias por tu calificación de ${estrellas} estrellas! Tu retroalimentación fue guardada exitosamente.`);
       setModalCalificacion(false);
-      cargarDatosCliente();
+      await cargarDatosCliente();
     } catch (err) {
       alert('Error al registrar calificación');
     }

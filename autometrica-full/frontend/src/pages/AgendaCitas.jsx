@@ -47,7 +47,7 @@ export default function AgendaCitas() {
   });
 
   useEffect(() => {
-    cargarDatos();
+    void cargarDatos();
   }, []);
 
   async function cargarDatos() {
@@ -86,10 +86,10 @@ export default function AgendaCitas() {
     try {
       setCitas(prev => prev.map(c => c.id === id ? { ...c, estado: nuevoEstado } : c));
       await actualizarCita(id, { estado: nuevoEstado });
-      cargarDatos();
+      await cargarDatos();
     } catch (err) {
       alert('Error al actualizar el estado de la cita: ' + (err.message || 'Error del servidor'));
-      cargarDatos();
+      await cargarDatos();
     }
   }
 
@@ -97,7 +97,7 @@ export default function AgendaCitas() {
     if (window.confirm('¿Desea eliminar definitivamente este registro de cita de la base de datos?')) {
       try {
         await eliminarCita(id);
-        cargarDatos();
+        await cargarDatos();
       } catch (err) {
         alert('Error al eliminar cita: ' + (err.message || 'Error del servidor'));
       }
@@ -114,7 +114,7 @@ export default function AgendaCitas() {
       });
       alert('Cita programada con éxito en la base de datos.');
       setModalAbierto(false);
-      cargarDatos();
+      await cargarDatos();
     } catch (err) {
       alert('Error al agendar cita: ' + (err.message || 'Verifica los datos'));
     }

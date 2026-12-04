@@ -21,7 +21,7 @@ export default function Proveedores() {
   });
 
   useEffect(() => {
-    cargarProveedores();
+    void cargarProveedores();
   }, []);
 
   async function cargarProveedores() {
@@ -73,7 +73,7 @@ export default function Proveedores() {
         alert('Proveedor registrado con éxito.');
       }
       setModalAbierto(false);
-      cargarProveedores();
+      await cargarProveedores();
     } catch (err) {
       alert('Error al registrar proveedor: ' + (err.message || 'Verifica los datos'));
     }
@@ -84,7 +84,7 @@ export default function Proveedores() {
       try {
         await eliminarProveedor(id);
         alert('Proveedor eliminado correctamente.');
-        cargarProveedores();
+        await cargarProveedores();
       } catch (err) {
         alert('Error al eliminar proveedor.');
       }

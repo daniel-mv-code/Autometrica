@@ -26,7 +26,7 @@ export default function Inventario() {
   });
 
   useEffect(() => {
-    cargarInventario();
+    void cargarInventario();
   }, []);
 
   async function cargarInventario() {
@@ -80,7 +80,7 @@ export default function Inventario() {
         alert('Nuevo repuesto registrado con éxito en el inventario.');
       }
       setModalAbierto(false);
-      cargarInventario();
+      await cargarInventario();
     } catch (err) {
       alert('Error al guardar el ítem de inventario: ' + (err.message || 'Verifica los datos'));
     }
@@ -90,7 +90,7 @@ export default function Inventario() {
     if (window.confirm('¿Estás seguro de que deseas eliminar este repuesto del inventario?')) {
       try {
         await eliminarInventarioItem(id);
-        cargarInventario();
+        await cargarInventario();
       } catch (err) {
         alert('Error al eliminar repuesto.');
       }

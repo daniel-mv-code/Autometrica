@@ -23,7 +23,7 @@ export default function GestionUsuarios() {
   });
 
   useEffect(() => {
-    cargarUsuarios();
+    void cargarUsuarios();
   }, []);
 
   async function cargarUsuarios() {
@@ -85,7 +85,7 @@ export default function GestionUsuarios() {
         alert('Nuevo usuario registrado con éxito.');
       }
       setModalAbierto(false);
-      cargarUsuarios();
+      await cargarUsuarios();
     } catch (err) {
       alert('Error al procesar el usuario: ' + (err.message || 'Verifica los datos'));
     }
@@ -94,7 +94,7 @@ export default function GestionUsuarios() {
   async function handleToggleActivo(usr) {
     try {
       await actualizarUsuario(usr.id, { activo: !usr.activo });
-      cargarUsuarios();
+      await cargarUsuarios();
     } catch (err) {
       alert('Error al cambiar estado del usuario');
     }
@@ -105,7 +105,7 @@ export default function GestionUsuarios() {
       try {
         await eliminarUsuario(id);
         alert('Usuario eliminado correctamente.');
-        cargarUsuarios();
+        await cargarUsuarios();
       } catch (err) {
         alert('Error al eliminar usuario: ' + (err.message || 'Error del servidor'));
       }

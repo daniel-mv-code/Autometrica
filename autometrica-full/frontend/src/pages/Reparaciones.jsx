@@ -56,7 +56,7 @@ export default function Reparaciones() {
   });
 
   useEffect(() => {
-    cargarDatos();
+    void cargarDatos();
   }, []);
 
   // Intervalo de tictac del cronómetro en vivo
@@ -127,7 +127,7 @@ export default function Reparaciones() {
     // Auto-transición a "En Reparación" si estaba en recibido o diagnóstico
     const o = ordenes.find(x => x.id === ordenId);
     if (o && (o.estado === 'Recibido' || o.estado === 'En Diagnóstico')) {
-      handleCambiarEstado(ordenId, 'En Reparación');
+      void handleCambiarEstado(ordenId, 'En Reparación');
     }
   }
 
@@ -149,7 +149,7 @@ export default function Reparaciones() {
       setOrdenActivaId(null);
       setSegundosTranscurridos(0);
       setEstaPausado(false);
-      cargarDatos();
+      await cargarDatos();
     } catch (err) {
       alert('Error al guardar el tiempo de mano de obra en el servidor.');
     }
@@ -205,7 +205,7 @@ export default function Reparaciones() {
       await crearOrden(form);
       alert('Orden de servicio creada exitosamente en la base de datos.');
       setModalAbierto(false);
-      cargarDatos();
+      await cargarDatos();
     } catch (err) {
       alert('Error al crear orden: ' + (err.message || 'Verifica los datos'));
     }
