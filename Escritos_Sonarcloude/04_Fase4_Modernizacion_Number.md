@@ -1,8 +1,12 @@
 # Fase 4 — Modernización de APIs `Number.*` (`javascript:S7773`)
 
-- **Estado:** Implementada y verificada localmente (pendiente de `git push` a `origin/main` para re-análisis en SonarCloud y captura web).
+- **Estado:** Implementada, verificada y analizada en SonarCloud (commit `9929930`).
 - **Problemas atacados en esta fase:** **47** (`CODE_SMELL` / `MINOR` — regla `javascript:S7773`: `parseInt` ×32, `parseFloat` ×12 e `isNaN` ×3).
-- **Reducción acumulada proyectada:** `109 + 47 = 156` de `156` problemas (**~100%**, superando el mínimo requerido del **85%** / 133 problemas).
+- **Resultado observado en SonarCloud:**
+  - **Problemas abiertos:** `49` → **`2`** (`47` problemas cerrados en esta fase; **`154` de `156` resueltos = `98.7%`**, superando ampliamente el mínimo del `85%`).
+  - **Calificación de Mantenibilidad:** **`A`** (`0` problemas abiertos de mantenibilidad).
+  - **Calificación de Fiabilidad:** **`A`** (`1` problema residual).
+  - **Puerta de calidad (`Quality Gate`):** **`Passed`**.
 
 ---
 
@@ -40,6 +44,6 @@ Se reemplazaron las funciones globales heredadas por sus equivalentes modernos e
 
 ---
 
-## 4. Captura en SonarCloud (Pendiente de `git push`)
+## 4. Captura en SonarCloud (Fase 4)
 
-*Se agregará aquí `capturas/04_fase4_overview.png` y la captura final tras sincronizar la rama `main` con GitHub.*
+![Descripción general tras Fase 4 en SonarCloud](capturas/04_fase4_overview.png)

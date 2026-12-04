@@ -125,9 +125,12 @@ def _enviar_email_smtp(destinatario: str, asunto: str, cuerpo_html: str, cuerpo_
                 servidor.sendmail(config["from_email"], [destinatario], mensaje.as_string())
         else:
             # Conexión STARTTLS (puerto 587 por defecto para Gmail)
+            context = ssl.create_default_context()
+            context.check_hostname = True
+            context.verify_mode = ssl.CERT_REQUIRED
             with smtplib.SMTP(config["host"], config["port"], timeout=15) as servidor:
                 servidor.ehlo()
-                servidor.starttls(context=ssl.create_default_context())
+                servidor.starttls(context=context)
                 servidor.ehlo()
                 servidor.login(config["user"], config["password"])
                 servidor.sendmail(config["from_email"], [destinatario], mensaje.as_string())

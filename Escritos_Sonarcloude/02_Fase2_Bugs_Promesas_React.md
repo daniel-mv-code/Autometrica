@@ -1,8 +1,11 @@
 # Fase 2 — Manejo de Promesas en Frontend (`javascript:S9383`)
 
-- **Estado:** Implementada y verificada localmente (pendiente de `git push` a `origin/main` para re-análisis en SonarCloud y captura web).
+- **Estado:** Implementada, verificada y analizada en SonarCloud (commit `4c90727`).
 - **Problemas atacados en esta fase:** **44** (`BUG` / `MAJOR` — regla `javascript:S9383`: promesas sin `await`, `.catch()` ni `void`).
-- **Reducción acumulada proyectada:** `9 + 44 = 53` de `156` problemas (~34.0%), mejorando la calificación de **Fiabilidad** hacia **A**.
+- **Resultado observado en SonarCloud:**
+  - **Problemas abiertos:** `149` → **`105`** (`44` problemas cerrados en esta fase; `51` acumulados frente a los `156` iniciales).
+  - **Calificación de Fiabilidad:** **`C` → `A`**.
+  - **Puerta de calidad (`Quality Gate`):** **`Passed`**.
 
 ---
 
@@ -45,6 +48,6 @@
 
 ---
 
-## 4. Captura en SonarCloud (Pendiente de `git push`)
+## 4. Captura en SonarCloud (Fase 2)
 
-*Se agregará aquí `capturas/02_fase2_overview.png` tras sincronizar la rama `main` con GitHub.*
+![Descripción general tras Fase 2 en SonarCloud](capturas/02_fase2_overview.png)

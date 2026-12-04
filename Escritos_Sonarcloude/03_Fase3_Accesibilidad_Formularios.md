@@ -1,8 +1,11 @@
 # Fase 3 — Accesibilidad en Formularios (`javascript:S6853`)
 
-- **Estado:** Implementada y verificada localmente (pendiente de `git push` a `origin/main` para re-análisis en SonarCloud y captura web).
+- **Estado:** Implementada, verificada y analizada en SonarCloud (commit `e4b4d99`).
 - **Problemas atacados en esta fase:** **56** (`CODE_SMELL` / `MAJOR` — regla `javascript:S6853`: etiquetas `<label>` sin control de formulario asociado).
-- **Reducción acumulada proyectada:** `53 + 56 = 109` de `156` problemas (~69.9%).
+- **Resultado observado en SonarCloud:**
+  - **Problemas abiertos:** `105` → **`49`** (`56` problemas cerrados en esta fase; `107` acumulados frente a los `156` iniciales, **68.6%**).
+  - **Duplicaciones:** `3.8%` → **`3.7%`**.
+  - **Puerta de calidad (`Quality Gate`):** **`Passed`**.
 
 ---
 
@@ -35,6 +38,6 @@ Se asoció cada etiqueta `<label>` con su control de formulario (`<input>`, `<se
 
 ---
 
-## 4. Captura en SonarCloud (Pendiente de `git push`)
+## 4. Captura en SonarCloud (Fase 3)
 
-*Se agregará aquí `capturas/03_fase3_overview.png` tras sincronizar la rama `main` con GitHub.*
+![Descripción general tras Fase 3 en SonarCloud](capturas/03_fase3_overview.png)

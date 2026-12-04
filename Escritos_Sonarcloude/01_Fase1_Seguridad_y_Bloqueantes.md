@@ -1,7 +1,11 @@
 # Fase 1 — Seguridad, Bloqueantes y Críticos
 
-- **Estado:** Implementada y verificada localmente (pendiente de `git push` a `origin/main` para re-análisis en SonarCloud y captura web).
+- **Estado:** Implementada, verificada y analizada en SonarCloud (commit `8167caa`).
 - **Problemas atacados en esta fase:** **9** (todos los problemas `BLOCKER`, `CRITICAL`, `VULNERABILITY` y casos puntuales de lógica/accesibilidad).
+- **Resultado observado en SonarCloud:**
+  - **Problemas abiertos:** `156` → **`149`** (`7` cerrados en la transición inicial + Fase 1; `2` de `S6903` y otros ajustes de archivos actualizados).
+  - **Puerta de calidad (`Quality Gate`):** **`Passed`** (*All conditions passed*).
+  - **Duplicaciones:** `3.9%` → **`3.8%`**.
 
 ---
 
@@ -27,6 +31,6 @@
 
 ---
 
-## 3. Captura en SonarCloud (Pendiente de `git push`)
+## 3. Captura en SonarCloud (Fase 1)
 
-*Se agregará aquí `capturas/01_fase1_overview.png` en cuanto se realice `git push` a `daniel-mv-code/Autometrica` (`main`).*
+![Descripción general tras Fase 1 en SonarCloud](capturas/01_fase1_overview.png)

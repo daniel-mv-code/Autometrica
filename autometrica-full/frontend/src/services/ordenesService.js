@@ -46,7 +46,7 @@ export const subirFotoOrden = async (id, archivo) => {
         reject(err);
       }
     };
-    reader.onerror = (error) => reject(error);
+    reader.onerror = () => reject(new Error(reader.error?.message || 'Error al leer el archivo de imagen'));
     reader.readAsDataURL(archivo);
   });
 };
