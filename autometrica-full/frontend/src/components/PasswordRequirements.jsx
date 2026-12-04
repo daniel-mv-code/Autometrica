@@ -49,7 +49,7 @@ export default function PasswordRequirements({ password = '', showOnlyOnFocus = 
                 fontSize: '0.85rem'
               }}
             ></i>
-            <span style={{ textDecoration: req.cumplido ? 'none' : 'none', fontWeight: req.cumplido ? 500 : 400 }}>
+            <span style={{ textDecoration: 'none', fontWeight: req.cumplido ? 500 : 400 }}>
               {req.label}
             </span>
           </div>

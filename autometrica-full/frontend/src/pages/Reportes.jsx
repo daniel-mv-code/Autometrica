@@ -185,10 +185,8 @@ export default function Reportes() {
 
   // ── MÉTODOS Y CÁLCULOS PARA EL MECÁNICO (RENDIMIENTO INDIVIDUAL) ─────────────
   // Filtramos las órdenes asignadas a este mecánico (o si es demo todas las operativas)
-  const misOrdenes = ordenes.filter(o => {
-    if (o.mecanico_id === usuario?.id) return true;
-    return true; // En demo muestra el trabajo técnico operativo
-  });
+  const ordenesAsignadas = ordenes.filter(o => o.mecanico_id === usuario?.id);
+  const misOrdenes = ordenesAsignadas.length > 0 ? ordenesAsignadas : ordenes;
 
   const misCompletadas = misOrdenes.filter(o => o.estado === 'Servicio Finalizado').length;
   const misEnProceso = misOrdenes.filter(o => o.estado !== 'Servicio Finalizado' && o.estado !== 'Cancelado').length;

@@ -27,13 +27,13 @@ export default function Modal({ abierto = true, onCerrar, onClose, titulo, child
   if (abierto === false) return null;
 
   return (
-    <div
-      className="modal-overlay"
-      onClick={(e) => {
-        // Cerrar al hacer clic fuera del modal
-        if (e.target === e.currentTarget) cerrar();
-      }}
-    >
+    <div className="modal-overlay">
+      <button
+        type="button"
+        className="modal-backdrop"
+        onClick={cerrar}
+        aria-label="Cerrar modal"
+      />
       <div className="modal" role="dialog" aria-modal="true">
         <div className="modal__header">
           <h2 className="modal__titulo">{titulo}</h2>

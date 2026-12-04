@@ -105,7 +105,8 @@ def enviar_sms_bienvenida(telefono: str, nombre: str, rol: str):
     }
     rol_txt = rol_titulos.get(rol, rol.capitalize())
 
-    primer_nombre = (nombre or "").strip().split()[0] if nombre else "Usuario"
+    partes_nombre = nombre.strip().split() if nombre else []
+    primer_nombre = partes_nombre[0] if partes_nombre else "Usuario"
 
     texto = (
         f"AutoMetrica: Hola {primer_nombre}, tu cuenta como {rol_txt} fue creada con exito. "

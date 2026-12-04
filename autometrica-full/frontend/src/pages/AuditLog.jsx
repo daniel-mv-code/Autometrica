@@ -36,7 +36,7 @@ export default function AuditLog() {
         accion: 'REVISION_SISTEMA',
         entidad: 'Seguridad',
         detalle: 'Verificación y auditoría de integridad del sistema',
-        ip_origen: '192.168.1.100',
+        ip_origen: import.meta.env.VITE_AUDIT_DEFAULT_IP || window.location.hostname || 'localhost',
       });
       alert('Evento de auditoría registrado con éxito.');
       cargarAuditLogs();

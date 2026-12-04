@@ -229,7 +229,7 @@ def solicitar_recuperacion(db: Session, correo: str):
         raise exceptions.not_found("Usuario con correo", correo)
 
     token = secrets.token_urlsafe(TOKEN_BYTES_SEGURIDAD)
-    expira = datetime.datetime.utcnow() + datetime.timedelta(minutes=TOKEN_EXPIRACION_MINUTOS)
+    expira = datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(minutes=TOKEN_EXPIRACION_MINUTOS)
     _tokens_recuperacion[token] = {
         "correo": u.correo,
         "usuario_id": u.id,
@@ -286,7 +286,7 @@ def restablecer_password(db: Session, correo: str, token: str, nueva_password: s
     else:
         if info_token["correo"].lower() != correo_limpio:
             raise exceptions.bad_request("El token no corresponde al correo especificado")
-        if datetime.datetime.utcnow() > info_token["expira"]:
+        if datetime.datetime.now(datetime.timezone.utc) > info_token["expira"]:
             _tokens_recuperacion.pop(token, None)
             raise exceptions.bad_request(f"El enlace de recuperación ha expirado (límite de {TOKEN_EXPIRACION_MINUTOS} minutos superado)")
         u = db.query(models.Usuario).filter(models.Usuario.id == info_token["usuario_id"]).first()
