@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { registrarUsuario } from '../services/authService';
 import { getTalleres } from '../services/talleresService';
 import PasswordRequirements from '../components/PasswordRequirements';
+import PasswordInput from '../components/PasswordInput';
 import ModalPoliticaDatos from '../components/ModalPoliticaDatos';
 import { validarPassword, esCampoValido } from '../utils/validaciones';
 import './Registro.css';
@@ -29,8 +30,6 @@ export default function RegistroMecanico() {
   const [cargando, setCargando] = useState(false);
   const [error, setError] = useState('');
   const [tocado, setTocado] = useState({});
-  const [mostrarPassword, setMostrarPassword] = useState(false);
-  const [mostrarConfirmar, setMostrarConfirmar] = useState(false);
 
   useEffect(() => {
     async function cargarTalleres() {
@@ -314,40 +313,15 @@ export default function RegistroMecanico() {
                 <label htmlFor="contrasena_hash">
                   Contraseña de acceso <span className="campo-obligatorio-asterisco">*</span>
                 </label>
-                <div style={{ position: 'relative', display: 'flex', alignItems: 'center' }}>
-                  <input
-                    id="contrasena_hash"
-                    name="contrasena_hash"
-                    type={mostrarPassword ? "text" : "password"}
-                    className={`form-input ${tocado.contrasena_hash && !validarPassword(form.contrasena_hash).esValido ? 'form-input--error' : ''}`}
-                    placeholder="••••••••"
-                    value={form.contrasena_hash}
-                    onChange={handleChange}
-                    onBlur={() => handleBlur('contrasena_hash')}
-                    style={{ paddingRight: '40px' }}
-                    required
-                  />
-                  <button
-                    type="button"
-                    onClick={() => setMostrarPassword(!mostrarPassword)}
-                    style={{
-                      position: 'absolute',
-                      right: '12px',
-                      background: 'none',
-                      border: 'none',
-                      cursor: 'pointer',
-                      color: '#64748b',
-                      fontSize: '1rem',
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                      padding: 0
-                    }}
-                    title={mostrarPassword ? "Ocultar contraseña" : "Ver contraseña"}
-                  >
-                    <i className={`fa-solid ${mostrarPassword ? 'fa-eye-slash' : 'fa-eye'}`}></i>
-                  </button>
-                </div>
+                <PasswordInput
+                  id="contrasena_hash"
+                  name="contrasena_hash"
+                  className={`form-input ${tocado.contrasena_hash && !validarPassword(form.contrasena_hash).esValido ? 'form-input--error' : ''}`}
+                  value={form.contrasena_hash}
+                  onChange={handleChange}
+                  onBlur={() => handleBlur('contrasena_hash')}
+                  required
+                />
                 <PasswordRequirements password={form.contrasena_hash} />
               </div>
 
@@ -355,39 +329,14 @@ export default function RegistroMecanico() {
                 <label htmlFor="confirmar">
                   Confirmar contraseña <span className="campo-obligatorio-asterisco">*</span>
                 </label>
-                <div style={{ position: 'relative', display: 'flex', alignItems: 'center' }}>
-                  <input
-                    id="confirmar"
-                    type={mostrarConfirmar ? "text" : "password"}
-                    className={`form-input ${tocado.confirmar && form.contrasena_hash !== confirmar ? 'form-input--error' : ''}`}
-                    placeholder="••••••••"
-                    value={confirmar}
-                    onChange={(e) => setConfirmar(e.target.value)}
-                    onBlur={() => handleBlur('confirmar')}
-                    style={{ paddingRight: '40px' }}
-                    required
-                  />
-                  <button
-                    type="button"
-                    onClick={() => setMostrarConfirmar(!mostrarConfirmar)}
-                    style={{
-                      position: 'absolute',
-                      right: '12px',
-                      background: 'none',
-                      border: 'none',
-                      cursor: 'pointer',
-                      color: '#64748b',
-                      fontSize: '1rem',
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                      padding: 0
-                    }}
-                    title={mostrarConfirmar ? "Ocultar contraseña" : "Ver contraseña"}
-                  >
-                    <i className={`fa-solid ${mostrarConfirmar ? 'fa-eye-slash' : 'fa-eye'}`}></i>
-                  </button>
-                </div>
+                <PasswordInput
+                  id="confirmar"
+                  className={`form-input ${tocado.confirmar && form.contrasena_hash !== confirmar ? 'form-input--error' : ''}`}
+                  value={confirmar}
+                  onChange={(e) => setConfirmar(e.target.value)}
+                  onBlur={() => handleBlur('confirmar')}
+                  required
+                />
                 {tocado.confirmar && form.contrasena_hash !== confirmar && (
                   <span className="form-error-msg">Las contraseñas no coinciden.</span>
                 )}

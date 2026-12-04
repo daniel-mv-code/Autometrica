@@ -2,6 +2,8 @@
 import React, { useState, useEffect } from 'react';
 import PanelLayout from '../components/PanelLayout';
 import Modal from '../components/Modal';
+import PageHeroBanner from '../components/PageHeroBanner';
+import DetallePresupuestoModal from '../components/DetallePresupuestoModal';
 import { useAuth } from '../context/AuthContext';
 import { getOrdenes } from '../services/ordenesService';
 import { getVehiculos } from '../services/vehiculosService';
@@ -248,37 +250,25 @@ export default function Facturacion() {
   return (
     <PanelLayout titulo="Cotizaciones, Facturación & Cobros">
       <div className="facturacion-page">
-        {/* Banner visual de Facturación */}
-        <div className="card" style={{
-          background: 'linear-gradient(135deg, rgba(15, 23, 42, 0.92) 0%, rgba(5, 150, 105, 0.85) 100%), url("https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=1200&q=80") center/cover no-repeat',
-          color: 'white',
-          marginBottom: '24px',
-          borderRadius: '16px',
-          padding: '24px 28px',
-          display: 'flex',
-          justifyContent: 'space-between',
-          alignItems: 'center',
-          flexWrap: 'wrap',
-          gap: '16px',
-          boxShadow: '0 10px 25px rgba(5, 150, 105, 0.2)'
-        }}>
-          <div style={{ maxWidth: '580px' }}>
-            <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', background: 'rgba(255,255,255,0.18)', backdropFilter: 'blur(4px)', padding: '4px 14px', borderRadius: '20px', fontSize: '0.8rem', fontWeight: 600, marginBottom: '8px' }}>
-              <i className="fa-solid fa-calculator"></i> Finanzas & Presupuestos Transparentes
-            </div>
-            <h2 style={{ margin: 0, fontSize: '1.5rem', color: '#ffffff', fontWeight: 800 }}>
-              Cotizaciones por Partes & Facturación
-            </h2>
-            <p style={{ margin: '6px 0 0', opacity: 0.92, fontSize: '0.9rem', lineHeight: 1.5 }}>
-              Genera presupuestos detallados por repuestos y mano de obra del mecánico hacia el cliente para su aprobación.
-            </p>
-          </div>
-          <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
-            <button className="btn btn--primario" style={{ backgroundColor: '#0284c7', borderColor: '#0284c7' }} onClick={abrirModalNuevaCotizacionLibre}>
+        <PageHeroBanner
+          gradient="linear-gradient(135deg, rgba(15, 23, 42, 0.92) 0%, rgba(5, 150, 105, 0.85) 100%)"
+          backgroundImage="https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=1200&q=80"
+          shadow="0 10px 25px rgba(5, 150, 105, 0.2)"
+          badgeIcon="fa-solid fa-calculator"
+          badgeText="Finanzas & Presupuestos Transparentes"
+          title="Cotizaciones por Partes & Facturación"
+          description="Genera presupuestos detallados por repuestos y mano de obra del mecánico hacia el cliente para su aprobación."
+          actions={(
+            <button
+              type="button"
+              className="btn btn--primario"
+              style={{ backgroundColor: '#0284c7', borderColor: '#0284c7' }}
+              onClick={abrirModalNuevaCotizacionLibre}
+            >
               <i className="fa-solid fa-file-invoice-dollar"></i> Nueva Cotización por Partes
             </button>
-          </div>
-        </div>
+          )}
+        />
 
         <div className="pestañas-header">
           <button
@@ -716,103 +706,13 @@ export default function Facturacion() {
         </Modal>
       )}
 
-      {/* Modal Ver Detalle de Cotización */}
-      {modalDetallePresupuesto && presupuestoSeleccionado && (
-        <Modal titulo={`Detalle de Cotización #COT-${presupuestoSeleccionado.id}`} onClose={() => setModalDetallePresupuesto(false)}>
-          <div style={{ padding: '8px 0' }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', borderBottom: '1px solid #e2e8f0', paddingBottom: '12px', marginBottom: '14px' }}>
-              <div>
-                <h3 style={{ margin: 0, color: '#0f172a' }}>{presupuestoSeleccionado.taller_nombre || 'Taller AutoMétrica'}</h3>
-                <div style={{ fontSize: '0.82rem', color: '#64748b' }}>Código Taller: {presupuestoSeleccionado.taller_codigo || 'TLR-001'}</div>
-              </div>
-              <span className={`badge ${presupuestoSeleccionado.estado === 'Aprobado' ? 'badge-success' : presupuestoSeleccionado.estado === 'Rechazado' ? 'badge-danger' : 'badge-warning'}`}>
-                {presupuestoSeleccionado.estado}
-              </span>
-            </div>
-
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px', fontSize: '0.9rem', marginBottom: '16px' }}>
-              <div>
-                <span style={{ color: '#64748b' }}>Vehículo:</span>{' '}
-                <strong>{presupuestoSeleccionado.vehiculo_placa || '—'}</strong> ({presupuestoSeleccionado.vehiculo_marca} {presupuestoSeleccionado.vehiculo_modelo} - Año {presupuestoSeleccionado.vehiculo_anio})
-              </div>
-              <div>
-                <span style={{ color: '#64748b' }}>Cliente:</span>{' '}
-                <strong>{presupuestoSeleccionado.cliente_nombre || 'Cliente'}</strong>
-              </div>
-              <div>
-                <span style={{ color: '#64748b' }}>Mecánico Responsable:</span>{' '}
-                <strong>{presupuestoSeleccionado.mecanico_nombre || 'Técnico Especialista'}</strong>
-              </div>
-              <div>
-                <span style={{ color: '#64748b' }}>Fecha:</span>{' '}
-                <strong>{new Date(presupuestoSeleccionado.fecha_creacion || Date.now()).toLocaleDateString('es-CO')}</strong>
-              </div>
-            </div>
-
-            <h4 style={{ margin: '0 0 8px', fontSize: '0.95rem' }}>Desglose de Repuestos y Partes:</h4>
-            {presupuestoSeleccionado.items && presupuestoSeleccionado.items.length > 0 ? (
-              <table className="items-cotizacion-tabla" style={{ marginBottom: '16px' }}>
-                <thead>
-                  <tr>
-                    <th>Pieza / Repuesto</th>
-                    <th style={{ textAlign: 'center' }}>Cantidad</th>
-                    <th style={{ textAlign: 'right' }}>Precio Unitario</th>
-                    <th style={{ textAlign: 'right' }}>Subtotal</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {presupuestoSeleccionado.items.map((it, idx) => (
-                    <tr key={idx}>
-                      <td><strong>{it.nombre_pieza}</strong></td>
-                      <td style={{ textAlign: 'center' }}>{it.cantidad}</td>
-                      <td style={{ textAlign: 'right' }}>${Number(it.precio_unitario).toLocaleString()}</td>
-                      <td style={{ textAlign: 'right', fontWeight: 600 }}>${Number(it.precio_total).toLocaleString()}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            ) : (
-              <p style={{ color: '#64748b', fontSize: '0.85rem' }}>No se registraron ítems desglosados en este presupuesto.</p>
-            )}
-
-            <div className="totales-cotizacion-box">
-              <div className="totales-fila">
-                <span>Subtotal Repuestos:</span>
-                <strong>${Number(presupuestoSeleccionado.subtotal_piezas || 0).toLocaleString()}</strong>
-              </div>
-              <div className="totales-fila">
-                <span>Mano de Obra:</span>
-                <strong>${Number(presupuestoSeleccionado.subtotal_mano_obra || 0).toLocaleString()}</strong>
-              </div>
-              {presupuestoSeleccionado.descuento_porcentaje > 0 && (
-                <div className="totales-fila" style={{ color: '#059669' }}>
-                  <span>Descuento ({presupuestoSeleccionado.descuento_porcentaje}%):</span>
-                  <strong>-${Number(presupuestoSeleccionado.descuento_monto || 0).toLocaleString()}</strong>
-                </div>
-              )}
-              <div className="totales-fila totales-fila--gran-total">
-                <span>Total a Pagar:</span>
-                <span style={{ color: '#0284c7' }}>${Number(presupuestoSeleccionado.total || 0).toLocaleString()}</span>
-              </div>
-            </div>
-
-            {presupuestoSeleccionado.observaciones && (
-              <div style={{ marginTop: '12px', fontSize: '0.85rem', color: '#475569', fontStyle: 'italic' }}>
-                <strong>Observaciones:</strong> {presupuestoSeleccionado.observaciones}
-              </div>
-            )}
-
-            <div className="modal__footer" style={{ marginTop: '16px' }}>
-              <button type="button" className="btn btn--outline" onClick={() => setModalDetallePresupuesto(false)}>
-                Cerrar
-              </button>
-              <button type="button" className="btn btn--primario" onClick={() => window.print()}>
-                <i className="fa-solid fa-print"></i> Imprimir Cotización
-              </button>
-            </div>
-          </div>
-        </Modal>
-      )}
+      <DetallePresupuestoModal
+        abierto={modalDetallePresupuesto}
+        presupuesto={presupuestoSeleccionado}
+        onClose={() => setModalDetallePresupuesto(false)}
+        mostrarImprimir
+        estiloTaller
+      />
 
       {/* Modal Pago Manual */}
       {modalPago && facturaSeleccionada && (

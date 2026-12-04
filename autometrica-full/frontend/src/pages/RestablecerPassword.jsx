@@ -4,6 +4,8 @@ import React, { useState } from 'react';
 import { useSearchParams, useNavigate, Link } from 'react-router-dom';
 import { restablecerPassword } from '../services/authService';
 import PasswordRequirements from '../components/PasswordRequirements';
+import PasswordInput from '../components/PasswordInput';
+import AuthSplitLayout from '../components/AuthSplitLayout';
 import { validarPassword, esCampoValido } from '../utils/validaciones';
 
 export default function RestablecerPassword() {
@@ -16,7 +18,6 @@ export default function RestablecerPassword() {
   const [correo, setCorreo] = useState(correoParam);
   const [nuevaPassword, setNuevaPassword] = useState('');
   const [confirmarPassword, setConfirmarPassword] = useState('');
-  const [mostrarPassword, setMostrarPassword] = useState(false);
   const [cargando, setCargando] = useState(false);
   const [error, setError] = useState('');
   const [exito, setExito] = useState(false);
@@ -63,64 +64,19 @@ export default function RestablecerPassword() {
   }
 
   return (
-    <div className="login-page">
-      {/* Panel decorativo izquierdo (Formato PC / Desktop) */}
-      <div className="login-page__left">
-        <div className="login-page__left-logo">
-          <img
-            src="/autometrica_icono.svg"
-            alt="AutoMétrica"
-            style={{ width: '48px', height: '48px', borderRadius: '12px', objectFit: 'contain' }}
-          />
-          AutoMétrica
-        </div>
-        <h2 className="login-page__left-titulo">
-          Protección y Seguridad de tu Cuenta
-        </h2>
-        <p className="login-page__left-desc">
-          Crea una nueva contraseña segura para continuar gestionando órdenes, cotizaciones y servicios sin interrupciones.
-        </p>
+    <AuthSplitLayout
+      leftTitle="Protección y Seguridad de tu Cuenta"
+      leftDescription="Crea una nueva contraseña segura para continuar gestionando órdenes, cotizaciones y servicios sin interrupciones."
+      iconClass="fa-solid fa-lock-open"
+      title="Restablecer Contraseña"
+      subtitle="Crea una nueva contraseña segura para tu cuenta en AutoMétrica."
+      error={error}
+    >
+      <div className="form-aviso-obligatorio">
+        <span className="campo-obligatorio-asterisco">*</span> Los campos marcados con asterisco son obligatorios.
       </div>
 
-      {/* Panel del formulario derecho */}
-      <div className="login-page__right">
-        <div className="login-form-container">
-          <Link to="/" className="btn-volver-inicio">
-            <i className="fa-solid fa-arrow-left"></i> Volver a la página principal
-          </Link>
-
-        <div style={{ textAlign: 'center', marginBottom: '20px' }}>
-          <div style={{
-            width: '54px',
-            height: '54px',
-            borderRadius: '50%',
-            background: '#eff6ff',
-            color: 'var(--color-primario)',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            fontSize: '1.5rem',
-            margin: '0 auto 12px'
-          }}>
-            <i className="fa-solid fa-lock-open"></i>
-          </div>
-          <h2 style={{ fontSize: '1.6rem', color: 'var(--color-texto-oscuro)', margin: '0 0 6px' }}>Restablecer Contraseña</h2>
-          <p style={{ color: 'var(--color-texto-suave)', fontSize: '0.9rem', margin: 0 }}>
-            Crea una nueva contraseña segura para tu cuenta en AutoMétrica.
-          </p>
-        </div>
-
-        <div className="form-aviso-obligatorio">
-          <span className="campo-obligatorio-asterisco">*</span> Los campos marcados con asterisco son obligatorios.
-        </div>
-
-        {error && (
-          <div className="alerta alerta--error" style={{ marginBottom: '16px' }}>
-            <i className="fa-solid fa-triangle-exclamation"></i> {error}
-          </div>
-        )}
-
-        {exito ? (
+      {exito ? (
           <div className="alerta-simulacion-correo" style={{ textAlign: 'center' }}>
             <i className="fa-solid fa-circle-check" style={{ color: '#16a34a', fontSize: '2.5rem', display: 'block', marginBottom: '10px' }}></i>
             <h4 style={{ color: '#15803d', margin: '0 0 8px' }}>¡Contraseña Actualizada con Éxito!</h4>
@@ -154,45 +110,19 @@ export default function RestablecerPassword() {
               <label htmlFor="nuevaPassword">
                 Nueva Contraseña <span className="campo-obligatorio-asterisco">*</span>
               </label>
-              <div style={{ position: 'relative', display: 'flex', alignItems: 'center' }}>
-                <input
-                  id="nuevaPassword"
-                  type={mostrarPassword ? "text" : "password"}
-                  className="form-input"
-                  style={{ paddingRight: '42px' }}
-                  required
-                  placeholder="Mínimo 8 caracteres, mayús, minús y especial"
-                  value={nuevaPassword}
-                  onChange={(e) => setNuevaPassword(e.target.value)}
-                  onBlur={() => setTocado({ ...tocado, nuevaPassword: true })}
-                />
-                <button
-                  type="button"
-                  onClick={() => setMostrarPassword(!mostrarPassword)}
-                  style={{
-                    position: 'absolute',
-                    right: '12px',
-                    background: 'none',
-                    border: 'none',
-                    cursor: 'pointer',
-                    color: '#64748b',
-                    fontSize: '1.05rem',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    padding: '4px',
-                  }}
-                  title={mostrarPassword ? "Ocultar contraseña" : "Ver contraseña"}
-                >
-                  <i className={`fa-solid ${mostrarPassword ? 'fa-eye-slash' : 'fa-eye'}`}></i>
-                </button>
-              </div>
+              <PasswordInput
+                id="nuevaPassword"
+                value={nuevaPassword}
+                onChange={(e) => setNuevaPassword(e.target.value)}
+                onBlur={() => setTocado({ ...tocado, nuevaPassword: true })}
+                placeholder="Mínimo 8 caracteres, mayús, minús y especial"
+                required
+              />
               {tocado.nuevaPassword && !esCampoValido(nuevaPassword) && (
                 <span className="campo-obligatorio-mensaje">
                   <i className="fa-solid fa-circle-exclamation"></i> Este campo es obligatorio
                 </span>
               )}
-              {/* Checklist en tiempo real */}
               <PasswordRequirements password={nuevaPassword} />
             </div>
 
@@ -200,15 +130,13 @@ export default function RestablecerPassword() {
               <label htmlFor="confirmarPassword">
                 Confirmar Nueva Contraseña <span className="campo-obligatorio-asterisco">*</span>
               </label>
-              <input
+              <PasswordInput
                 id="confirmarPassword"
-                type={mostrarPassword ? "text" : "password"}
-                className="form-input"
-                required
-                placeholder="Repite la nueva contraseña"
                 value={confirmarPassword}
                 onChange={(e) => setConfirmarPassword(e.target.value)}
                 onBlur={() => setTocado({ ...tocado, confirmarPassword: true })}
+                placeholder="Repite la nueva contraseña"
+                required
               />
               {tocado.confirmarPassword && !esCampoValido(confirmarPassword) && (
                 <span className="campo-obligatorio-mensaje">
@@ -242,8 +170,6 @@ export default function RestablecerPassword() {
             </div>
           </form>
         )}
-        </div>
-      </div>
-    </div>
+    </AuthSplitLayout>
   );
 }

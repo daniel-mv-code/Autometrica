@@ -3,31 +3,10 @@ import React, { useState, useEffect } from 'react';
 import { useAuth } from '../context/AuthContext';
 import PanelLayout from '../components/PanelLayout';
 import Modal from '../components/Modal';
+import { HORAS_CITA, formatearFechaLimpia } from '../utils/citasHelpers';
 import { getCitasPorCliente, getCitas, crearCita, actualizarCita } from '../services/citasService';
 import { getVehiculos } from '../services/vehiculosService';
 import './CitasCliente.css';
-
-// Helper para formatear fecha limpia sin año (Ej: "12 de Marzo")
-function formatearFechaLimpia(fechaStr) {
-  if (!fechaStr) return '';
-  const meses = [
-    'Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio',
-    'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'
-  ];
-  try {
-    const partes = fechaStr.split('-');
-    if (partes.length === 3) {
-      const dia = Number.parseInt(partes[2], 10);
-      const mesIndex = Number.parseInt(partes[1], 10) - 1;
-      if (!Number.isNaN(dia) && mesIndex >= 0 && mesIndex < 12) {
-        return `${dia} de ${meses[mesIndex]}`;
-      }
-    }
-    return fechaStr;
-  } catch {
-    return fechaStr;
-  }
-}
 
 export default function CitasCliente() {
   const { usuario } = useAuth();
@@ -278,11 +257,9 @@ export default function CitasCliente() {
                 value={form.hora_cita}
                 onChange={(e) => setForm({ ...form, hora_cita: e.target.value })}
               >
-                <option value="08:00 AM">08:00 AM</option>
-                <option value="09:30 AM">09:30 AM</option>
-                <option value="11:00 AM">11:00 AM</option>
-                <option value="02:00 PM">02:00 PM</option>
-                <option value="04:00 PM">04:00 PM</option>
+                {HORAS_CITA.map((hora) => (
+                  <option key={hora} value={hora}>{hora}</option>
+                ))}
               </select>
             </div>
             <div className="form-group">

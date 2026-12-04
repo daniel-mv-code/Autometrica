@@ -2,6 +2,9 @@
 import React, { useState, useEffect } from 'react';
 import SidebarCliente from '../components/SidebarCliente';
 import Modal from '../components/Modal';
+import PageHeroBanner from '../components/PageHeroBanner';
+import PresupuestosClienteTable from '../components/PresupuestosClienteTable';
+import DetallePresupuestoModal from '../components/DetallePresupuestoModal';
 import { getVehiculos, crearVehiculo } from '../services/vehiculosService';
 import { getOrdenes, actualizarOrden } from '../services/ordenesService';
 import { getPresupuestos, actualizarPresupuesto } from '../services/presupuestosService';
@@ -153,40 +156,19 @@ export default function PortalCliente() {
         </header>
 
         <main className="panel-layout__main">
-          {/* Banner visual del portal del cliente */}
-          <div className="card" style={{
-            background: 'linear-gradient(135deg, rgba(7, 26, 61, 0.92) 0%, rgba(0, 150, 245, 0.88) 100%), url("https://images.unsplash.com/photo-1549399542-7e3f8b79c341?auto=format&fit=crop&w=1000&q=80") center/cover no-repeat',
-            color: 'white',
-            marginBottom: '24px',
-            borderRadius: '16px',
-            padding: '28px',
-            display: 'flex',
-            justifyContent: 'space-between',
-            alignItems: 'center',
-            flexWrap: 'wrap',
-            gap: '20px',
-            boxShadow: '0 10px 25px rgba(0, 150, 245, 0.2)'
-          }}>
-            <div style={{ maxWidth: '580px' }}>
-              <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', background: 'rgba(255,255,255,0.18)', backdropFilter: 'blur(4px)', padding: '4px 14px', borderRadius: '20px', fontSize: '0.8rem', fontWeight: 600, marginBottom: '12px' }}>
-                <i className="fa-solid fa-car-side"></i> Tu Garaje Digital AutoMétrica
-              </div>
-              <h2 style={{ margin: 0, fontSize: '1.6rem', color: '#ffffff', fontWeight: 800 }}>¡Hola, {usuario?.nombre_completo || 'Bienvenido'}!</h2>
-              <p style={{ margin: '8px 0 0', opacity: 0.92, fontSize: '0.95rem', lineHeight: 1.5 }}>
-                Monitorea el avance de tus vehículos, revisa las cotizaciones de repuestos emitidas por los mecánicos y autoriza con 1 clic.
-              </p>
-            </div>
-            <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap' }}>
-              <div style={{ background: 'rgba(255,255,255,0.15)', backdropFilter: 'blur(8px)', border: '1px solid rgba(255,255,255,0.25)', borderRadius: '12px', padding: '12px 18px', textAlign: 'center', minWidth: '110px' }}>
-                <div style={{ fontSize: '1.4rem', fontWeight: 800 }}>{vehiculos.length}</div>
-                <div style={{ fontSize: '0.75rem', opacity: 0.85 }}>Vehículos</div>
-              </div>
-              <div style={{ background: 'rgba(255,255,255,0.15)', backdropFilter: 'blur(8px)', border: '1px solid rgba(255,255,255,0.25)', borderRadius: '12px', padding: '12px 18px', textAlign: 'center', minWidth: '110px' }}>
-                <div style={{ fontSize: '1.4rem', fontWeight: 800 }}>{presupuestos.length}</div>
-                <div style={{ fontSize: '0.75rem', opacity: 0.85 }}>Cotizaciones</div>
-              </div>
-            </div>
-          </div>
+          <PageHeroBanner
+            gradient="linear-gradient(135deg, rgba(7, 26, 61, 0.92) 0%, rgba(0, 150, 245, 0.88) 100%)"
+            backgroundImage="https://images.unsplash.com/photo-1549399542-7e3f8b79c341?auto=format&fit=crop&w=1000&q=80"
+            shadow="0 10px 25px rgba(0, 150, 245, 0.2)"
+            badgeIcon="fa-solid fa-car-side"
+            badgeText="Tu Garaje Digital AutoMétrica"
+            title={`¡Hola, ${usuario?.nombre_completo || 'Bienvenido'}!`}
+            description="Monitorea el avance de tus vehículos, revisa las cotizaciones de repuestos emitidas por los mecánicos y autoriza con 1 clic."
+            stats={[
+              { value: vehiculos.length, label: 'Vehículos' },
+              { value: presupuestos.length, label: 'Cotizaciones' },
+            ]}
+          />
 
           {/* Presupuestos Pendientes de Aprobación */}
           <div className="card" style={{ marginBottom: '24px' }} id="presupuestos">
@@ -204,87 +186,11 @@ export default function PortalCliente() {
             {presupuestos.length === 0 ? (
               <p style={{ color: '#64748b' }}>No tienes presupuestos pendientes ni cotizaciones activas en este momento.</p>
             ) : (
-              <div className="tabla-wrapper">
-                <table className="tabla">
-                  <thead>
-                    <tr>
-                      <th>N° Cotización</th>
-                      <th>Vehículo</th>
-                      <th>Desglose Piezas + Mano de Obra</th>
-                      <th>Descuento</th>
-                      <th>Total a Pagar</th>
-                      <th>Estado</th>
-                      <th>Acción</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {presupuestos.map((p) => (
-                      <tr key={p.id}>
-                        <td><strong>COT-{p.id}</strong></td>
-                        <td>
-                          {p.vehiculo_placa ? (
-                            <div>
-                              <strong>{p.vehiculo_placa}</strong>
-                              <div style={{ fontSize: '0.8rem', color: '#64748b' }}>
-                                {p.vehiculo_marca} {p.vehiculo_modelo} ({p.vehiculo_anio})
-                              </div>
-                            </div>
-                          ) : (
-                            <span>Vehículo #{p.vehiculo_id || '—'}</span>
-                          )}
-                        </td>
-                        <td>
-                          <div>Piezas: ${Number(p.subtotal_piezas || 0).toLocaleString()}</div>
-                          <div style={{ color: 'var(--color-texto-suave)', fontSize: '0.82rem' }}>
-                            Mano de Obra: ${Number(p.subtotal_mano_obra || 0).toLocaleString()}
-                          </div>
-                          {p.items && p.items.length > 0 && (
-                            <div style={{ fontSize: '0.75rem', color: '#0284c7' }}>
-                              {p.items.length} repuestos detallados
-                            </div>
-                          )}
-                        </td>
-                        <td>{p.descuento_porcentaje ? `${p.descuento_porcentaje}% OFF` : '0%'}</td>
-                        <td><strong>${Number(p.total || 0).toLocaleString()}</strong></td>
-                        <td>
-                          <span className={`badge ${p.estado === 'Aprobado' ? 'badge--finalizado' : p.estado === 'Rechazado' ? 'badge--cancelado' : 'badge--reparacion'}`}>
-                            {p.estado}
-                          </span>
-                        </td>
-                        <td>
-                          <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
-                            <button
-                              className="btn btn--outline"
-                              style={{ padding: '4px 8px', fontSize: '0.8rem' }}
-                              onClick={() => verDetallePresupuesto(p)}
-                            >
-                              <i className="fa-solid fa-eye"></i> Ver Desglose
-                            </button>
-                            {p.estado === 'Pendiente' && (
-                              <div style={{ display: 'flex', gap: '4px' }}>
-                                <button
-                                  className="btn btn--primario"
-                                  style={{ padding: '4px 8px', fontSize: '0.8rem', backgroundColor: '#059669', flex: 1 }}
-                                  onClick={() => handleResponderPresupuesto(p.id, 'Aprobado')}
-                                >
-                                  Aprobar
-                                </button>
-                                <button
-                                  className="btn btn--outline"
-                                  style={{ padding: '4px 8px', fontSize: '0.8rem', color: '#ef4444', borderColor: '#ef4444', flex: 1 }}
-                                  onClick={() => handleResponderPresupuesto(p.id, 'Rechazado')}
-                                >
-                                  Rechazar
-                                </button>
-                              </div>
-                            )}
-                          </div>
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
+              <PresupuestosClienteTable
+                presupuestos={presupuestos}
+                onVerDetalle={verDetallePresupuesto}
+                onResponder={handleResponderPresupuesto}
+              />
             )}
           </div>
 
@@ -537,121 +443,12 @@ export default function PortalCliente() {
         </Modal>
       )}
 
-      {/* Modal Desglose Detallado de Cotización */}
-      {modalDetallePresupuesto && presupuestoSeleccionado && (
-        <Modal titulo={`Cotización Detallada #COT-${presupuestoSeleccionado.id}`} onClose={() => setModalDetallePresupuesto(false)}>
-          <div>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', borderBottom: '1px solid #e2e8f0', paddingBottom: '12px', marginBottom: '14px' }}>
-              <div>
-                <h3 style={{ margin: 0, color: '#0f172a' }}>{presupuestoSeleccionado.taller_nombre || 'Taller AutoMétrica'}</h3>
-                <div style={{ fontSize: '0.85rem', color: '#64748b' }}>
-                  Código de Taller: <strong>{presupuestoSeleccionado.taller_codigo || 'TLR-001'}</strong>
-                </div>
-              </div>
-              <span className={`badge ${presupuestoSeleccionado.estado === 'Aprobado' ? 'badge--finalizado' : presupuestoSeleccionado.estado === 'Rechazado' ? 'badge--cancelado' : 'badge--reparacion'}`}>
-                {presupuestoSeleccionado.estado}
-              </span>
-            </div>
-
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px', fontSize: '0.9rem', marginBottom: '16px' }}>
-              <div>
-                <span style={{ color: '#64748b' }}>Vehículo:</span>{' '}
-                <strong>{presupuestoSeleccionado.vehiculo_placa}</strong> ({presupuestoSeleccionado.vehiculo_marca} {presupuestoSeleccionado.vehiculo_modelo} - Año {presupuestoSeleccionado.vehiculo_anio})
-              </div>
-              <div>
-                <span style={{ color: '#64748b' }}>Mecánico Responsable:</span>{' '}
-                <strong>{presupuestoSeleccionado.mecanico_nombre || 'Especialista del Taller'}</strong>
-              </div>
-            </div>
-
-            <h4 style={{ margin: '0 0 8px', fontSize: '0.95rem', color: '#1e293b' }}>
-              <i className="fa-solid fa-list-check" style={{ color: '#0284c7', marginRight: '6px' }}></i>
-              Partes y Repuestos Cotizados:
-            </h4>
-
-            {presupuestoSeleccionado.items && presupuestoSeleccionado.items.length > 0 ? (
-              <div className="tabla-wrapper" style={{ marginBottom: '16px' }}>
-                <table className="tabla" style={{ fontSize: '0.88rem' }}>
-                  <thead>
-                    <tr>
-                      <th>Repuesto / Parte</th>
-                      <th style={{ textAlign: 'center' }}>Cantidad</th>
-                      <th style={{ textAlign: 'right' }}>Precio Unit.</th>
-                      <th style={{ textAlign: 'right' }}>Subtotal</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {presupuestoSeleccionado.items.map((it, idx) => (
-                      <tr key={idx}>
-                        <td><strong>{it.nombre_pieza}</strong></td>
-                        <td style={{ textAlign: 'center' }}>{it.cantidad}</td>
-                        <td style={{ textAlign: 'right' }}>${Number(it.precio_unitario).toLocaleString()}</td>
-                        <td style={{ textAlign: 'right', fontWeight: 600 }}>${Number(it.precio_total).toLocaleString()}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            ) : (
-              <p style={{ color: '#64748b', fontSize: '0.85rem' }}>No se han listado ítems desglosados en este presupuesto.</p>
-            )}
-
-            <div style={{ backgroundColor: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '8px', padding: '14px', display: 'flex', flexDirection: 'column', gap: '6px' }}>
-              <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.9rem' }}>
-                <span>Subtotal Piezas & Repuestos:</span>
-                <strong>${Number(presupuestoSeleccionado.subtotal_piezas || 0).toLocaleString()}</strong>
-              </div>
-              <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.9rem' }}>
-                <span>Subtotal Mano de Obra:</span>
-                <strong>${Number(presupuestoSeleccionado.subtotal_mano_obra || 0).toLocaleString()}</strong>
-              </div>
-              {presupuestoSeleccionado.descuento_porcentaje > 0 && (
-                <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.9rem', color: '#059669' }}>
-                  <span>Descuento ({presupuestoSeleccionado.descuento_porcentaje}%):</span>
-                  <strong>-${Number(presupuestoSeleccionado.descuento_monto || 0).toLocaleString()}</strong>
-                </div>
-              )}
-              <div style={{ display: 'flex', justifyContent: 'space-between', borderTop: '2px solid #cbd5e1', paddingTop: '8px', marginTop: '4px', fontSize: '1.1rem', fontWeight: 800 }}>
-                <span>Total a Pagar:</span>
-                <span style={{ color: '#0284c7' }}>${Number(presupuestoSeleccionado.total || 0).toLocaleString()}</span>
-              </div>
-            </div>
-
-            {presupuestoSeleccionado.observaciones && (
-              <div style={{ marginTop: '12px', fontSize: '0.85rem', color: '#475569', fontStyle: 'italic' }}>
-                <strong>Observaciones:</strong> {presupuestoSeleccionado.observaciones}
-              </div>
-            )}
-
-            <div className="modal__footer" style={{ marginTop: '16px' }}>
-              {presupuestoSeleccionado.estado === 'Pendiente' ? (
-                <div style={{ display: 'flex', gap: '10px', width: '100%', justifyContent: 'flex-end' }}>
-                  <button
-                    type="button"
-                    className="btn btn--outline"
-                    style={{ color: '#ef4444', borderColor: '#ef4444' }}
-                    onClick={() => handleResponderPresupuesto(presupuestoSeleccionado.id, 'Rechazado')}
-                  >
-                    <i className="fa-solid fa-xmark"></i> Rechazar Cotización
-                  </button>
-                  <button
-                    type="button"
-                    className="btn btn--primario"
-                    style={{ backgroundColor: '#059669' }}
-                    onClick={() => handleResponderPresupuesto(presupuestoSeleccionado.id, 'Aprobado')}
-                  >
-                    <i className="fa-solid fa-check"></i> Aprobar Cotización
-                  </button>
-                </div>
-              ) : (
-                <button type="button" className="btn btn--outline" onClick={() => setModalDetallePresupuesto(false)}>
-                  Cerrar
-                </button>
-              )}
-            </div>
-          </div>
-        </Modal>
-      )}
+      <DetallePresupuestoModal
+        abierto={modalDetallePresupuesto}
+        presupuesto={presupuestoSeleccionado}
+        onClose={() => setModalDetallePresupuesto(false)}
+        onResponder={handleResponderPresupuesto}
+      />
 
       {/* Modal Encuesta de Calificación */}
       {modalCalificacion && ordenCalificar && (

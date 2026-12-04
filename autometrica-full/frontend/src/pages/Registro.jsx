@@ -4,6 +4,7 @@ import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { registrarUsuario } from '../services/authService';
 import PasswordRequirements from '../components/PasswordRequirements';
+import PasswordInput from '../components/PasswordInput';
 import ModalPoliticaDatos from '../components/ModalPoliticaDatos';
 import { validarPassword, esCampoValido } from '../utils/validaciones';
 import './Registro.css';
@@ -27,8 +28,6 @@ export default function Registro() {
   const [cargando, setCargando] = useState(false);
   const [error, setError] = useState('');
   const [tocado, setTocado] = useState({});
-  const [mostrarPassword, setMostrarPassword] = useState(false);
-  const [mostrarConfirmar, setMostrarConfirmar] = useState(false);
 
   function handleChange(e) {
     setForm({ ...form, [e.target.name]: e.target.value });
@@ -211,40 +210,16 @@ export default function Registro() {
                 <label htmlFor="contrasena_hash">
                   Contraseña <span className="campo-obligatorio-asterisco">*</span>
                 </label>
-                <div style={{ position: 'relative', display: 'flex', alignItems: 'center' }}>
-                  <input
-                    id="contrasena_hash"
-                    name="contrasena_hash"
-                    type={mostrarPassword ? "text" : "password"}
-                    className={`form-input ${tocado.contrasena_hash && !validarPassword(form.contrasena_hash).esValido ? 'form-input--error' : ''}`}
-                    style={{ paddingRight: '42px' }}
-                    required
-                    placeholder="Mínimo 8 caracteres, mayús, minús y especial"
-                    value={form.contrasena_hash}
-                    onChange={handleChange}
-                    onBlur={() => handleBlur('contrasena_hash')}
-                  />
-                  <button
-                    type="button"
-                    onClick={() => setMostrarPassword(!mostrarPassword)}
-                    style={{
-                      position: 'absolute',
-                      right: '12px',
-                      background: 'none',
-                      border: 'none',
-                      cursor: 'pointer',
-                      color: '#64748b',
-                      fontSize: '1.05rem',
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                      padding: '4px',
-                    }}
-                    title={mostrarPassword ? "Ocultar contraseña" : "Ver contraseña"}
-                  >
-                    <i className={`fa-solid ${mostrarPassword ? 'fa-eye-slash' : 'fa-eye'}`}></i>
-                  </button>
-                </div>
+                <PasswordInput
+                  id="contrasena_hash"
+                  name="contrasena_hash"
+                  className={`form-input ${tocado.contrasena_hash && !validarPassword(form.contrasena_hash).esValido ? 'form-input--error' : ''}`}
+                  placeholder="Mínimo 8 caracteres, mayús, minús y especial"
+                  value={form.contrasena_hash}
+                  onChange={handleChange}
+                  onBlur={() => handleBlur('contrasena_hash')}
+                  required
+                />
                 {tocado.contrasena_hash && !esCampoValido(form.contrasena_hash) && (
                   <span className="campo-obligatorio-mensaje">
                     <i className="fa-solid fa-circle-exclamation"></i> Este campo es obligatorio
@@ -258,39 +233,15 @@ export default function Registro() {
                 <label htmlFor="confirmar">
                   Confirmar contraseña <span className="campo-obligatorio-asterisco">*</span>
                 </label>
-                <div style={{ position: 'relative', display: 'flex', alignItems: 'center' }}>
-                  <input
-                    id="confirmar"
-                    type={mostrarConfirmar ? "text" : "password"}
-                    className={`form-input ${tocado.confirmar && (!esCampoValido(confirmar) || confirmar !== form.contrasena_hash) ? 'form-input--error' : ''}`}
-                    style={{ paddingRight: '42px' }}
-                    required
-                    placeholder="Repite tu contraseña"
-                    value={confirmar}
-                    onChange={(e) => setConfirmar(e.target.value)}
-                    onBlur={() => handleBlur('confirmar')}
-                  />
-                  <button
-                    type="button"
-                    onClick={() => setMostrarConfirmar(!mostrarConfirmar)}
-                    style={{
-                      position: 'absolute',
-                      right: '12px',
-                      background: 'none',
-                      border: 'none',
-                      cursor: 'pointer',
-                      color: '#64748b',
-                      fontSize: '1.05rem',
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                      padding: '4px',
-                    }}
-                    title={mostrarConfirmar ? "Ocultar contraseña" : "Ver contraseña"}
-                  >
-                    <i className={`fa-solid ${mostrarConfirmar ? 'fa-eye-slash' : 'fa-eye'}`}></i>
-                  </button>
-                </div>
+                <PasswordInput
+                  id="confirmar"
+                  className={`form-input ${tocado.confirmar && (!esCampoValido(confirmar) || confirmar !== form.contrasena_hash) ? 'form-input--error' : ''}`}
+                  placeholder="Repite tu contraseña"
+                  value={confirmar}
+                  onChange={(e) => setConfirmar(e.target.value)}
+                  onBlur={() => handleBlur('confirmar')}
+                  required
+                />
                 {tocado.confirmar && !esCampoValido(confirmar) && (
                   <span className="campo-obligatorio-mensaje">
                     <i className="fa-solid fa-circle-exclamation"></i> Este campo es obligatorio

@@ -1,5 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import PanelLayout from '../components/PanelLayout';
+import PageHeroBanner from '../components/PageHeroBanner';
+import { descargarCSV } from '../utils/exportadores';
 import { useAuth } from '../context/AuthContext';
 import { getReportes } from '../services/reportesService';
 import { getOrdenes } from '../services/ordenesService';
@@ -172,15 +174,7 @@ export default function Reportes() {
       o.costo_estimado,
       o.garantia_dias || 90
     ]);
-    const contenido = [encabezados.join(','), ...filas.map(f => f.join(','))].join('\n');
-    const blob = new Blob([contenido], { type: 'text/csv;charset=utf-8;' });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement('a');
-    link.setAttribute('href', url);
-    link.setAttribute('download', `reporte_financiero_taller_${new Date().toISOString().slice(0, 10)}.csv`);
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
+    descargarCSV(encabezados, filas, 'reporte_financiero_taller');
   }
 
   // ── MÉTODOS Y CÁLCULOS PARA EL MECÁNICO (RENDIMIENTO INDIVIDUAL) ─────────────
@@ -306,36 +300,16 @@ export default function Reportes() {
       {/* ───────────────────────────────────────────────────────────── */}
       {esAdmin ? (
         <>
-          {/* Banner visual de Reportes Admin */}
-          <div className="card" style={{
-            background: 'linear-gradient(135deg, rgba(15, 23, 42, 0.92) 0%, rgba(30, 58, 138, 0.88) 100%), url("https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=80") center/cover no-repeat',
-            color: 'white',
-            marginBottom: '24px',
-            borderRadius: '16px',
-            padding: '24px 28px',
-            display: 'flex',
-            justifyContent: 'space-between',
-            alignItems: 'center',
-            flexWrap: 'wrap',
-            gap: '16px',
-            boxShadow: '0 10px 25px rgba(30, 58, 138, 0.25)'
-          }}>
-            <div style={{ maxWidth: '580px' }}>
-              <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', background: 'rgba(255,255,255,0.18)', backdropFilter: 'blur(4px)', padding: '4px 14px', borderRadius: '20px', fontSize: '0.8rem', fontWeight: 600, marginBottom: '8px' }}>
-                <i className="fa-solid fa-chart-line"></i> Analítica & KPIs Gerenciales
-              </div>
-              <h2 style={{ margin: 0, fontSize: '1.5rem', color: '#ffffff', fontWeight: 800 }}>Balance General & Métricas del Taller</h2>
-              <p style={{ margin: '6px 0 0', opacity: 0.92, fontSize: '0.9rem', lineHeight: 1.5 }}>
-                Monitorea ingresos consolidados, horas de trabajo acumuladas y tiempos de respuesta operativa.
-              </p>
-            </div>
-            <div style={{ display: 'flex', gap: '12px' }}>
-              <div style={{ background: 'rgba(255,255,255,0.15)', backdropFilter: 'blur(8px)', border: '1px solid rgba(255,255,255,0.25)', borderRadius: '12px', padding: '10px 18px', textAlign: 'center', minWidth: '100px' }}>
-                <div style={{ fontSize: '1.3rem', fontWeight: 800 }}>{ordenes.length}</div>
-                <div style={{ fontSize: '0.72rem', opacity: 0.85 }}>Órdenes Totales</div>
-              </div>
-            </div>
-          </div>
+          <PageHeroBanner
+            gradient="linear-gradient(135deg, rgba(15, 23, 42, 0.92) 0%, rgba(30, 58, 138, 0.88) 100%)"
+            backgroundImage="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=80"
+            shadow="0 10px 25px rgba(30, 58, 138, 0.25)"
+            badgeIcon="fa-solid fa-chart-line"
+            badgeText="Analítica & KPIs Gerenciales"
+            title="Balance General & Métricas del Taller"
+            description="Monitorea ingresos consolidados, horas de trabajo acumuladas y tiempos de respuesta operativa."
+            stats={[{ value: ordenes.length, label: 'Órdenes Totales' }]}
+          />
 
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px', flexWrap: 'wrap', gap: '10px' }}>
             <div>
@@ -451,36 +425,16 @@ export default function Reportes() {
         /* VISTA PARA MECÁNICO (MÉTRICAS INDIVIDUALES DE TRABAJO)        */
         /* ───────────────────────────────────────────────────────────── */
         <>
-          {/* Banner visual de Reportes Mecánico */}
-          <div className="card" style={{
-            background: 'linear-gradient(135deg, rgba(2, 132, 199, 0.92) 0%, rgba(15, 23, 42, 0.88) 100%), url("https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=1200&q=80") center/cover no-repeat',
-            color: 'white',
-            marginBottom: '24px',
-            borderRadius: '16px',
-            padding: '24px 28px',
-            display: 'flex',
-            justifyContent: 'space-between',
-            alignItems: 'center',
-            flexWrap: 'wrap',
-            gap: '16px',
-            boxShadow: '0 10px 25px rgba(2, 132, 199, 0.25)'
-          }}>
-            <div style={{ maxWidth: '580px' }}>
-              <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', background: 'rgba(255,255,255,0.18)', backdropFilter: 'blur(4px)', padding: '4px 14px', borderRadius: '20px', fontSize: '0.8rem', fontWeight: 600, marginBottom: '8px' }}>
-                <i className="fa-solid fa-stopwatch"></i> Eficiencia & Rendimiento
-              </div>
-              <h2 style={{ margin: 0, fontSize: '1.5rem', color: '#ffffff', fontWeight: 800 }}>Mi Registro de Rendimiento Técnico</h2>
-              <p style={{ margin: '6px 0 0', opacity: 0.92, fontSize: '0.9rem', lineHeight: 1.5 }}>
-                Estadísticas de órdenes concluidas, tiempo de mano de obra invertido y calificación de tus clientes.
-              </p>
-            </div>
-            <div style={{ display: 'flex', gap: '12px' }}>
-              <div style={{ background: 'rgba(255,255,255,0.15)', backdropFilter: 'blur(8px)', border: '1px solid rgba(255,255,255,0.25)', borderRadius: '12px', padding: '10px 18px', textAlign: 'center', minWidth: '100px' }}>
-                <div style={{ fontSize: '1.3rem', fontWeight: 800 }}>{misOrdenes.length}</div>
-                <div style={{ fontSize: '0.72rem', opacity: 0.85 }}>Órdenes Asignadas</div>
-              </div>
-            </div>
-          </div>
+          <PageHeroBanner
+            gradient="linear-gradient(135deg, rgba(2, 132, 199, 0.92) 0%, rgba(15, 23, 42, 0.88) 100%)"
+            backgroundImage="https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=1200&q=80"
+            shadow="0 10px 25px rgba(2, 132, 199, 0.25)"
+            badgeIcon="fa-solid fa-stopwatch"
+            badgeText="Eficiencia & Rendimiento"
+            title="Mi Registro de Rendimiento Técnico"
+            description="Estadísticas de órdenes concluidas, tiempo de mano de obra invertido y calificación de tus clientes."
+            stats={[{ value: misOrdenes.length, label: 'Órdenes Asignadas' }]}
+          />
 
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px', flexWrap: 'wrap', gap: '10px' }}>
             <div>

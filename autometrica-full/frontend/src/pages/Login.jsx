@@ -4,6 +4,7 @@ import React, { useState, useEffect } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { getTalleres } from '../services/talleresService';
+import PasswordInput from '../components/PasswordInput';
 import './Login.css';
 
 export default function Login() {
@@ -16,7 +17,6 @@ export default function Login() {
   const [tallerId, setTallerId] = useState('');
   const [correo, setCorreo] = useState('');
   const [password, setPassword] = useState('');
-  const [mostrarPassword, setMostrarPassword] = useState(false);
   const [error, setError] = useState('');
 
   const mensajeExito = location.state?.mensaje || (location.state?.registroExitoso ? 'Cuenta creada exitosamente. Inicia sesión con tus credenciales.' : '');
@@ -185,39 +185,13 @@ export default function Login() {
               <label htmlFor="password">
                 Contraseña <span className="campo-obligatorio-asterisco">*</span>
               </label>
-              <div style={{ position: 'relative', display: 'flex', alignItems: 'center' }}>
-                <input
-                  id="password"
-                  type={mostrarPassword ? "text" : "password"}
-                  className="form-input"
-                  style={{ paddingRight: '42px' }}
-                  placeholder="••••••••"
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  required
-                  autoComplete="current-password"
-                />
-                <button
-                  type="button"
-                  onClick={() => setMostrarPassword(!mostrarPassword)}
-                  style={{
-                    position: 'absolute',
-                    right: '12px',
-                    background: 'none',
-                    border: 'none',
-                    cursor: 'pointer',
-                    color: '#64748b',
-                    fontSize: '1.05rem',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    padding: '4px',
-                  }}
-                  title={mostrarPassword ? "Ocultar contraseña" : "Ver contraseña"}
-                >
-                  <i className={`fa-solid ${mostrarPassword ? 'fa-eye-slash' : 'fa-eye'}`}></i>
-                </button>
-              </div>
+              <PasswordInput
+                id="password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                required
+                autoComplete="current-password"
+              />
             </div>
 
             <div style={{ textAlign: 'right', marginBottom: '16px' }}>

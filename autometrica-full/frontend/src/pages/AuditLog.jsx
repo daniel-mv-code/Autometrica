@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import PanelLayout from '../components/PanelLayout';
+import { descargarCSV } from '../utils/exportadores';
 import { getAuditLogs, crearAuditLog } from '../services/auditLogsService';
 import jsPDF from 'jspdf';
 import autoTable from 'jspdf-autotable';
@@ -107,15 +108,7 @@ export default function AuditLog() {
       `"${(l.detalle || '').replace(/"/g, '""')}"`,
       `"${l.ip_origen || '127.0.0.1'}"`
     ]);
-    const contenido = [encabezados.join(','), ...filas.map(f => f.join(','))].join('\n');
-    const blob = new Blob([contenido], { type: 'text/csv;charset=utf-8;' });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement('a');
-    link.setAttribute('href', url);
-    link.setAttribute('download', `auditoria_autometrica_${new Date().toISOString().slice(0, 10)}.csv`);
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
+    descargarCSV(encabezados, filas, 'auditoria_autometrica');
   }
 
   const modulosDisponibles = ['Todos', ...new Set(logs.map(l => l.entidad).filter(Boolean))];

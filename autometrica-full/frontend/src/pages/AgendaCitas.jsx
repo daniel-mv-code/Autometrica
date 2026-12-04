@@ -2,32 +2,12 @@
 import React, { useState, useEffect } from 'react';
 import PanelLayout from '../components/PanelLayout';
 import Modal from '../components/Modal';
+import PageHeroBanner from '../components/PageHeroBanner';
+import { HORAS_CITA, formatearFechaLimpia } from '../utils/citasHelpers';
 import { getCitas, crearCita, actualizarCita, eliminarCita } from '../services/citasService';
 import { getVehiculos } from '../services/vehiculosService';
 import { getClientes } from '../services/clientesService';
 import './AgendaCitas.css';
-
-// Helper para formatear fecha limpia sin año (Ej: "12 de Marzo")
-function formatearFechaLimpia(fechaStr) {
-  if (!fechaStr) return '';
-  const meses = [
-    'Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio',
-    'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'
-  ];
-  try {
-    const partes = fechaStr.split('-');
-    if (partes.length === 3) {
-      const dia = Number.parseInt(partes[2], 10);
-      const mesIndex = Number.parseInt(partes[1], 10) - 1;
-      if (!Number.isNaN(dia) && mesIndex >= 0 && mesIndex < 12) {
-        return `${dia} de ${meses[mesIndex]}`;
-      }
-    }
-    return fechaStr;
-  } catch {
-    return fechaStr;
-  }
-}
 
 export default function AgendaCitas() {
   const [citas, setCitas] = useState([]);
@@ -137,36 +117,16 @@ export default function AgendaCitas() {
   return (
     <PanelLayout titulo="Gestión de Agenda de Citas del Taller">
       <div className="agenda-page">
-        {/* Banner visual de Agenda de Citas */}
-        <div className="card" style={{
-          background: 'linear-gradient(135deg, rgba(15, 23, 42, 0.92) 0%, rgba(37, 99, 235, 0.85) 100%), url("https://images.unsplash.com/photo-1580273916550-e323be2ae537?auto=format&fit=crop&w=1200&q=80") center/cover no-repeat',
-          color: 'white',
-          marginBottom: '24px',
-          borderRadius: '16px',
-          padding: '24px 28px',
-          display: 'flex',
-          justifyContent: 'space-between',
-          alignItems: 'center',
-          flexWrap: 'wrap',
-          gap: '16px',
-          boxShadow: '0 10px 25px rgba(37, 99, 235, 0.2)'
-        }}>
-          <div style={{ maxWidth: '580px' }}>
-            <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', background: 'rgba(255,255,255,0.18)', backdropFilter: 'blur(4px)', padding: '4px 14px', borderRadius: '20px', fontSize: '0.8rem', fontWeight: 600, marginBottom: '8px' }}>
-              <i className="fa-solid fa-calendar-check"></i> Bahías & Turnos de Atención
-            </div>
-            <h2 style={{ margin: 0, fontSize: '1.5rem', color: '#ffffff', fontWeight: 800 }}>Programación de Citas del Taller</h2>
-            <p style={{ margin: '6px 0 0', opacity: 0.92, fontSize: '0.9rem', lineHeight: 1.5 }}>
-              Coordina los horarios de ingreso vehicular, asigna bahías mecánicas y confirma las citas solicitadas en línea.
-            </p>
-          </div>
-          <div style={{ display: 'flex', gap: '12px' }}>
-            <div style={{ background: 'rgba(255,255,255,0.15)', backdropFilter: 'blur(8px)', border: '1px solid rgba(255,255,255,0.25)', borderRadius: '12px', padding: '10px 18px', textAlign: 'center', minWidth: '100px' }}>
-              <div style={{ fontSize: '1.3rem', fontWeight: 800 }}>{citas.length}</div>
-              <div style={{ fontSize: '0.72rem', opacity: 0.85 }}>Citas Totales</div>
-            </div>
-          </div>
-        </div>
+        <PageHeroBanner
+          gradient="linear-gradient(135deg, rgba(15, 23, 42, 0.92) 0%, rgba(37, 99, 235, 0.85) 100%)"
+          backgroundImage="https://images.unsplash.com/photo-1580273916550-e323be2ae537?auto=format&fit=crop&w=1200&q=80"
+          shadow="0 10px 25px rgba(37, 99, 235, 0.2)"
+          badgeIcon="fa-solid fa-calendar-check"
+          badgeText="Bahías & Turnos de Atención"
+          title="Programación de Citas del Taller"
+          description="Coordina los horarios de ingreso vehicular, asigna bahías mecánicas y confirma las citas solicitadas en línea."
+          stats={[{ value: citas.length, label: 'Citas Totales' }]}
+        />
 
         <div className="agenda-header" style={{ flexWrap: 'wrap', gap: '10px', alignItems: 'center' }}>
           <div>
@@ -375,11 +335,9 @@ export default function AgendaCitas() {
                 value={form.hora_cita}
                 onChange={(e) => setForm({ ...form, hora_cita: e.target.value })}
               >
-                <option value="08:00 AM">08:00 AM</option>
-                <option value="09:30 AM">09:30 AM</option>
-                <option value="11:00 AM">11:00 AM</option>
-                <option value="02:00 PM">02:00 PM</option>
-                <option value="04:00 PM">04:00 PM</option>
+                {HORAS_CITA.map((hora) => (
+                  <option key={hora} value={hora}>{hora}</option>
+                ))}
               </select>
             </div>
             <div className="form-group">

@@ -2,6 +2,8 @@
 // Módulo de Gestión y Consulta de Clientes del Taller
 import React, { useState, useEffect } from 'react';
 import PanelLayout from '../components/PanelLayout';
+import PageHeroBanner from '../components/PageHeroBanner';
+import { descargarCSV } from '../utils/exportadores';
 import { getUsuarios } from '../services/usuariosService';
 import jsPDF from 'jspdf';
 import autoTable from 'jspdf-autotable';
@@ -91,51 +93,23 @@ export default function Clientes() {
       `"${c.fecha_registro ? new Date(c.fecha_registro).toLocaleDateString('es-CO') : ''}"`,
       c.activo ? 'Activo' : 'Inactivo'
     ]);
-    const contenido = [encabezados.join(','), ...filas.map(f => f.join(','))].join('\n');
-    const blob = new Blob([contenido], { type: 'text/csv;charset=utf-8;' });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement('a');
-    link.setAttribute('href', url);
-    link.setAttribute('download', `directorio_clientes_${new Date().toISOString().slice(0, 10)}.csv`);
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
+    descargarCSV(encabezados, filas, 'directorio_clientes');
   };
 
   return (
     <PanelLayout titulo="Gestión de Clientes">
       {error && <div className="alerta alerta--error">{error}</div>}
 
-      {/* Banner visual de Clientes */}
-      <div className="card" style={{
-        background: 'linear-gradient(135deg, rgba(15, 23, 42, 0.92) 0%, rgba(30, 58, 138, 0.88) 100%), url("https://images.unsplash.com/photo-1560958089-b8a1929cea89?auto=format&fit=crop&w=1200&q=80") center/cover no-repeat',
-        color: 'white',
-        marginBottom: '24px',
-        borderRadius: '16px',
-        padding: '24px 28px',
-        display: 'flex',
-        justifyContent: 'space-between',
-        alignItems: 'center',
-        flexWrap: 'wrap',
-        gap: '16px',
-        boxShadow: '0 10px 25px rgba(30, 58, 138, 0.25)'
-      }}>
-        <div style={{ maxWidth: '580px' }}>
-          <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', background: 'rgba(255,255,255,0.18)', backdropFilter: 'blur(4px)', padding: '4px 14px', borderRadius: '20px', fontSize: '0.8rem', fontWeight: 600, marginBottom: '8px' }}>
-            <i className="fa-solid fa-users"></i> CRM & Fidelización
-          </div>
-          <h2 style={{ margin: 0, fontSize: '1.5rem', color: '#ffffff', fontWeight: 800 }}>Directorio de Clientes AutoMétrica</h2>
-          <p style={{ margin: '6px 0 0', opacity: 0.92, fontSize: '0.9rem', lineHeight: 1.5 }}>
-            Centraliza los datos de contacto, historial de vehículos y comunicaciones directas con los clientes del taller.
-          </p>
-        </div>
-        <div style={{ display: 'flex', gap: '12px' }}>
-          <div style={{ background: 'rgba(255,255,255,0.15)', backdropFilter: 'blur(8px)', border: '1px solid rgba(255,255,255,0.25)', borderRadius: '12px', padding: '10px 18px', textAlign: 'center', minWidth: '100px' }}>
-            <div style={{ fontSize: '1.3rem', fontWeight: 800 }}>{clientes.length}</div>
-            <div style={{ fontSize: '0.72rem', opacity: 0.85 }}>Clientes Totales</div>
-          </div>
-        </div>
-      </div>
+      <PageHeroBanner
+        gradient="linear-gradient(135deg, rgba(15, 23, 42, 0.92) 0%, rgba(30, 58, 138, 0.88) 100%)"
+        backgroundImage="https://images.unsplash.com/photo-1560958089-b8a1929cea89?auto=format&fit=crop&w=1200&q=80"
+        shadow="0 10px 25px rgba(30, 58, 138, 0.25)"
+        badgeIcon="fa-solid fa-users"
+        badgeText="CRM & Fidelización"
+        title="Directorio de Clientes AutoMétrica"
+        description="Centraliza los datos de contacto, historial de vehículos y comunicaciones directas con los clientes del taller."
+        stats={[{ value: clientes.length, label: 'Clientes Totales' }]}
+      />
 
       <div className="card">
         {/* Barra superior de herramientas y búsqueda */}

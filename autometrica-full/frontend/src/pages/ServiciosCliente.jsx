@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from 'react';
 import PanelLayout from '../components/PanelLayout';
 import Modal from '../components/Modal';
+import PageHeroBanner from '../components/PageHeroBanner';
 import { getOrdenes, actualizarOrden } from '../services/ordenesService';
 
 function badgeEstado(estado) {
@@ -69,36 +70,16 @@ export default function ServiciosCliente() {
     <PanelLayout titulo="Estado de Servicios & Calificación">
       {error && <div className="alerta alerta--error">{error}</div>}
 
-      {/* Banner visual de Servicios */}
-      <div className="card" style={{
-        background: 'linear-gradient(135deg, rgba(30, 58, 138, 0.92) 0%, rgba(15, 23, 42, 0.88) 100%), url("https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=1200&q=80") center/cover no-repeat',
-        color: 'white',
-        marginBottom: '24px',
-        borderRadius: '16px',
-        padding: '24px 28px',
-        display: 'flex',
-        justifyContent: 'space-between',
-        alignItems: 'center',
-        flexWrap: 'wrap',
-        gap: '16px',
-        boxShadow: '0 10px 25px rgba(30, 58, 138, 0.25)'
-      }}>
-        <div style={{ maxWidth: '580px' }}>
-          <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', background: 'rgba(255,255,255,0.18)', backdropFilter: 'blur(4px)', padding: '4px 14px', borderRadius: '20px', fontSize: '0.8rem', fontWeight: 600, marginBottom: '8px' }}>
-            <i className="fa-solid fa-wrench"></i> Bahías de Servicio en Vivo
-          </div>
-          <h2 style={{ margin: 0, fontSize: '1.5rem', color: '#ffffff', fontWeight: 800 }}>Historial Técnico & Seguimiento</h2>
-          <p style={{ margin: '6px 0 0', opacity: 0.92, fontSize: '0.9rem', lineHeight: 1.5 }}>
-            Consulta el estado de cada orden, visualiza el diagnóstico de los mecánicos y califica tu experiencia.
-          </p>
-        </div>
-        <div style={{ display: 'flex', gap: '12px' }}>
-          <div style={{ background: 'rgba(255,255,255,0.15)', backdropFilter: 'blur(8px)', border: '1px solid rgba(255,255,255,0.25)', borderRadius: '12px', padding: '10px 18px', textAlign: 'center', minWidth: '100px' }}>
-            <div style={{ fontSize: '1.3rem', fontWeight: 800 }}>{ordenes.length}</div>
-            <div style={{ fontSize: '0.72rem', opacity: 0.85 }}>Servicios Totales</div>
-          </div>
-        </div>
-      </div>
+      <PageHeroBanner
+        gradient="linear-gradient(135deg, rgba(30, 58, 138, 0.92) 0%, rgba(15, 23, 42, 0.88) 100%)"
+        backgroundImage="https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=1200&q=80"
+        shadow="0 10px 25px rgba(30, 58, 138, 0.25)"
+        badgeIcon="fa-solid fa-wrench"
+        badgeText="Bahías de Servicio en Vivo"
+        title="Historial Técnico & Seguimiento"
+        description="Consulta el estado de cada orden, visualiza el diagnóstico de los mecánicos y califica tu experiencia."
+        stats={[{ value: ordenes.length, label: 'Servicios Totales' }]}
+      />
 
       <div className="card">
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px', flexWrap: 'wrap', gap: '10px' }}>

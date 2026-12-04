@@ -2,6 +2,7 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { solicitarRecuperacionPassword } from '../services/authService';
+import AuthSplitLayout from '../components/AuthSplitLayout';
 import './RecuperarPassword.css';
 
 export default function RecuperarPassword() {
@@ -26,62 +27,15 @@ export default function RecuperarPassword() {
   }
 
   return (
-    <div className="login-page">
-      {/* Panel decorativo corporativo izquierdo (Formato PC / Desktop) */}
-      <div className="login-page__left">
-        <div className="login-page__left-logo">
-          <img
-            src="/autometrica_icono.svg"
-            alt="AutoMétrica"
-            style={{ width: '48px', height: '48px', borderRadius: '12px', objectFit: 'contain' }}
-          />
-          AutoMétrica
-        </div>
-        <h2 className="login-page__left-titulo">
-          Recuperación Segura de Acceso
-        </h2>
-        <p className="login-page__left-desc">
-          Restablece tu contraseña de forma protegida. Te enviaremos un enlace con token temporal de verificación a tu bandeja de correo.
-        </p>
-      </div>
-
-      {/* Panel de contenido y formulario derecho */}
-      <div className="login-page__right">
-        <div className="login-form-container">
-          <Link to="/" className="btn-volver-inicio">
-            <i className="fa-solid fa-arrow-left"></i> Volver a la página principal
-          </Link>
-
-          <div style={{ textAlign: 'center', marginBottom: '22px' }}>
-            <div style={{
-              width: '54px',
-              height: '54px',
-              borderRadius: '50%',
-              background: '#eff6ff',
-              color: 'var(--color-primario)',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              fontSize: '1.5rem',
-              margin: '0 auto 12px'
-            }}>
-              <i className="fa-solid fa-key"></i>
-            </div>
-            <h2 style={{ fontSize: '1.6rem', color: 'var(--color-texto-oscuro)', margin: '0 0 6px' }}>
-              Recuperar Contraseña
-            </h2>
-            <p style={{ color: 'var(--color-texto-suave)', fontSize: '0.9rem', margin: 0 }}>
-              Ingresa tu correo electrónico registrado para enviarte las instrucciones y el enlace de restablecimiento.
-            </p>
-          </div>
-
-          {error && (
-            <div className="alerta alerta--error" style={{ marginBottom: '16px' }}>
-              <i className="fa-solid fa-triangle-exclamation"></i> {error}
-            </div>
-          )}
-
-          {enviado ? (
+    <AuthSplitLayout
+      leftTitle="Recuperación Segura de Acceso"
+      leftDescription="Restablece tu contraseña de forma protegida. Te enviaremos un enlace con token temporal de verificación a tu bandeja de correo."
+      iconClass="fa-solid fa-key"
+      title="Recuperar Contraseña"
+      subtitle="Ingresa tu correo electrónico registrado para enviarte las instrucciones y el enlace de restablecimiento."
+      error={error}
+    >
+      {enviado ? (
             <div className="alerta-simulacion-correo">
               <i className="fa-solid fa-paper-plane alerta-simulacion-correo__icono"></i>
               <h3 className="alerta-simulacion-correo__titulo">¡Correo de Recuperación Enviado!</h3>
@@ -143,9 +97,7 @@ export default function RecuperarPassword() {
               </div>
             </form>
           )}
-        </div>
-      </div>
-    </div>
+    </AuthSplitLayout>
   );
 }
 
