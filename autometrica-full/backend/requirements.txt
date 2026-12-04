@@ -1,4 +1,4 @@
-fastapi
+fastapi==0.141.1
 uvicorn[standard]
 sqlalchemy
 psycopg2-binary
@@ -10,5 +10,5 @@ resend
 pyjwt
 pytest
 pytest-cov
-httpx
+httpx==0.28.1
 python-docx
