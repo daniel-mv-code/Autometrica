@@ -171,6 +171,121 @@ def _despachar_en_segundo_plano(fn, *args, **kwargs):
     hilo.start()
 
 
+def _envolver_email_html(
+    titulo: str,
+    subtitulo_header: str,
+    contenido_html: str,
+    *,
+    header_gradient: str = "linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%)",
+    btn_color: str = "#2563eb",
+    btn_shadow: str = "rgba(37, 99, 235, 0.3)",
+) -> str:
+    """Construye la plantilla HTML compartida para correos transaccionales de AutoMétrica."""
+    return f"""
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{titulo}</title>
+  <style>
+    body {{
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background-color: #f1f5f9;
+      margin: 0;
+      padding: 24px 12px;
+      color: #1e293b;
+    }}
+    .container {{
+      max-width: 560px;
+      margin: 0 auto;
+      background: #ffffff;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+      border: 1px solid #e2e8f0;
+    }}
+    .header {{
+      background: {header_gradient};
+      padding: 32px 24px;
+      text-align: center;
+      color: #ffffff;
+    }}
+    .header-logo {{
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      margin-bottom: 6px;
+    }}
+    .header-logo span {{ color: #38bdf8; }}
+    .header-subtitle {{
+      font-size: 13px;
+      opacity: 0.85;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }}
+    .content {{ padding: 32px 28px; }}
+    .greeting {{ font-size: 18px; font-weight: 700; color: #0f172a; margin-top: 0; margin-bottom: 12px; }}
+    .text {{ font-size: 15px; line-height: 1.6; color: #475569; margin-bottom: 20px; }}
+    .badge {{
+      display: inline-block;
+      background: #dbeafe;
+      color: #1e40af;
+      font-weight: 700;
+      font-size: 12px;
+      padding: 4px 12px;
+      border-radius: 20px;
+      text-transform: uppercase;
+    }}
+    .card-info {{ background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 16px 20px; margin: 20px 0; }}
+    .btn-container {{ text-align: center; margin: 30px 0; }}
+    .btn {{
+      display: inline-block;
+      background: {btn_color};
+      color: #ffffff !important;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 15px;
+      padding: 14px 32px;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px {btn_shadow};
+    }}
+    .alert-box {{
+      background: #f8fafc;
+      border-left: 4px solid #3b82f6;
+      border-radius: 6px;
+      padding: 14px 16px;
+      font-size: 13px;
+      color: #64748b;
+      margin: 24px 0;
+    }}
+    .footer {{
+      background: #f8fafc;
+      padding: 20px 24px;
+      text-align: center;
+      font-size: 12px;
+      color: #94a3b8;
+      border-top: 1px solid #e2e8f0;
+    }}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div class="header-logo">Auto<span>Métrica</span></div>
+      <div class="header-subtitle">{subtitulo_header}</div>
+    </div>
+    <div class="content">{contenido_html}</div>
+    <div class="footer">
+      AutoMétrica &bull; Sistema Integral de Gestión de Talleres Automotrices<br>
+      © 2026 AutoMétrica. Todos los derechos reservados.
+    </div>
+  </div>
+</body>
+</html>
+"""
+
+
 # ==============================================================================
 # 1. PLANTILLA Y ENVÍO: RECUPERACIÓN DE CONTRASEÑA
 # ==============================================================================
@@ -197,108 +312,10 @@ El equipo de AutoMétrica
 Plataforma de Gestión Automotriz
 """
 
-    cuerpo_html = f"""
-<!DOCTYPE html>
-<html lang="es">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Restablecer Contraseña - AutoMétrica</title>
-  <style>
-    body {{
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-      background-color: #f1f5f9;
-      margin: 0;
-      padding: 24px 12px;
-      color: #1e293b;
-    }}
-    .container {{
-      max-width: 560px;
-      margin: 0 auto;
-      background: #ffffff;
-      border-radius: 16px;
-      overflow: hidden;
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
-      border: 1px solid #e2e8f0;
-    }}
-    .header {{
-      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
-      padding: 32px 24px;
-      text-align: center;
-      color: #ffffff;
-    }}
-    .header-logo {{
-      font-size: 24px;
-      font-weight: 800;
-      letter-spacing: -0.5px;
-      margin-bottom: 6px;
-    }}
-    .header-logo span {{
-      color: #38bdf8;
-    }}
-    .header-subtitle {{
-      font-size: 13px;
-      opacity: 0.85;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-    }}
-    .content {{
-      padding: 32px 28px;
-    }}
-    .greeting {{
-      font-size: 18px;
-      font-weight: 700;
-      color: #0f172a;
-      margin-top: 0;
-      margin-bottom: 12px;
-    }}
-    .text {{
-      font-size: 15px;
-      line-height: 1.6;
-      color: #475569;
-      margin-bottom: 24px;
-    }}
-    .btn-container {{
-      text-align: center;
-      margin: 30px 0;
-    }}
-    .btn {{
-      display: inline-block;
-      background: #2563eb;
-      color: #ffffff !important;
-      text-decoration: none;
-      font-weight: 700;
-      font-size: 15px;
-      padding: 14px 32px;
-      border-radius: 10px;
-      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
-    }}
-    .alert-box {{
-      background: #f8fafc;
-      border-left: 4px solid #3b82f6;
-      border-radius: 6px;
-      padding: 14px 16px;
-      font-size: 13px;
-      color: #64748b;
-      margin: 24px 0;
-    }}
-    .footer {{
-      background: #f8fafc;
-      padding: 20px 24px;
-      text-align: center;
-      font-size: 12px;
-      color: #94a3b8;
-      border-top: 1px solid #e2e8f0;
-    }}
-  </style>
-</head>
-<body>
-  <div class="container">
-    <div class="header">
-      <div class="header-logo">Auto<span>Métrica</span></div>
-      <div class="header-subtitle">Gestión Inteligente de Talleres Automotrices</div>
-    </div>
-    <div class="content">
+    cuerpo_html = _envolver_email_html(
+        titulo="Restablecer Contraseña - AutoMétrica",
+        subtitulo_header="Gestión Inteligente de Talleres Automotrices",
+        contenido_html=f"""
       <h2 class="greeting">¡Hola {nombre or 'Usuario'}!</h2>
       <p class="text">
         Recibimos una solicitud para restablecer la contraseña de acceso a tu cuenta en <strong>AutoMétrica</strong>.
@@ -316,15 +333,8 @@ Plataforma de Gestión Automotriz
         Si el botón no funciona, copia y pega este enlace en tu navegador:<br>
         <a href="{enlace_restablecimiento}" style="color: #2563eb;">{enlace_restablecimiento}</a>
       </p>
-    </div>
-    <div class="footer">
-      AutoMétrica &bull; Sistema Integral de Gestión de Talleres Automotrices<br>
-      © 2026 AutoMétrica. Todos los derechos reservados.
-    </div>
-  </div>
-</body>
-</html>
-"""
+        """,
+    )
 
     _despachar_en_segundo_plano(_procesar_envio_email, destinatario, asunto, cuerpo_html, cuerpo_texto)
 
@@ -386,116 +396,13 @@ El equipo de AutoMétrica
         </div>
         """
 
-    cuerpo_html = f"""
-<!DOCTYPE html>
-<html lang="es">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Bienvenido a AutoMétrica</title>
-  <style>
-    body {{
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-      background-color: #f1f5f9;
-      margin: 0;
-      padding: 24px 12px;
-      color: #1e293b;
-    }}
-    .container {{
-      max-width: 560px;
-      margin: 0 auto;
-      background: #ffffff;
-      border-radius: 16px;
-      overflow: hidden;
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
-      border: 1px solid #e2e8f0;
-    }}
-    .header {{
-      background: linear-gradient(135deg, #0f172a 0%, #0369a1 100%);
-      padding: 36px 24px;
-      text-align: center;
-      color: #ffffff;
-    }}
-    .header-logo {{
-      font-size: 26px;
-      font-weight: 800;
-      letter-spacing: -0.5px;
-      margin-bottom: 6px;
-    }}
-    .header-logo span {{
-      color: #38bdf8;
-    }}
-    .header-subtitle {{
-      font-size: 13px;
-      opacity: 0.85;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-    }}
-    .content {{
-      padding: 32px 28px;
-    }}
-    .greeting {{
-      font-size: 20px;
-      font-weight: 800;
-      color: #0f172a;
-      margin-top: 0;
-      margin-bottom: 12px;
-    }}
-    .text {{
-      font-size: 15px;
-      line-height: 1.6;
-      color: #475569;
-      margin-bottom: 20px;
-    }}
-    .badge {{
-      display: inline-block;
-      background: #dbeafe;
-      color: #1e40af;
-      font-weight: 700;
-      font-size: 12px;
-      padding: 4px 12px;
-      border-radius: 20px;
-      text-transform: uppercase;
-    }}
-    .card-info {{
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
-      border-radius: 12px;
-      padding: 16px 20px;
-      margin: 20px 0;
-    }}
-    .btn-container {{
-      text-align: center;
-      margin: 30px 0;
-    }}
-    .btn {{
-      display: inline-block;
-      background: #0284c7;
-      color: #ffffff !important;
-      text-decoration: none;
-      font-weight: 700;
-      font-size: 15px;
-      padding: 14px 32px;
-      border-radius: 10px;
-      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.3);
-    }}
-    .footer {{
-      background: #f8fafc;
-      padding: 20px 24px;
-      text-align: center;
-      font-size: 12px;
-      color: #94a3b8;
-      border-top: 1px solid #e2e8f0;
-    }}
-  </style>
-</head>
-<body>
-  <div class="container">
-    <div class="header">
-      <div class="header-logo">Auto<span>Métrica</span></div>
-      <div class="header-subtitle">Plataforma de Gestión Automotriz</div>
-    </div>
-    <div class="content">
+    cuerpo_html = _envolver_email_html(
+        titulo="Bienvenido a AutoMétrica",
+        subtitulo_header="Plataforma de Gestión Automotriz",
+        header_gradient="linear-gradient(135deg, #0f172a 0%, #0369a1 100%)",
+        btn_color="#0284c7",
+        btn_shadow="rgba(2, 132, 199, 0.3)",
+        contenido_html=f"""
       <div style="margin-bottom: 12px;">
         <span class="badge">Cuenta Activada &bull; {rol_formateado}</span>
       </div>
@@ -516,15 +423,8 @@ El equipo de AutoMétrica
           Iniciar Sesión en AutoMétrica
         </a>
       </div>
-    </div>
-    <div class="footer">
-      AutoMétrica &bull; Sistema Integral de Gestión de Talleres Automotrices<br>
-      © 2026 AutoMétrica. Todos los derechos reservados.
-    </div>
-  </div>
-</body>
-</html>
-"""
+        """,
+    )
 
     _despachar_en_segundo_plano(_procesar_envio_email, destinatario, asunto, cuerpo_html, cuerpo_texto)
 
@@ -558,34 +458,14 @@ Atentamente,
 El equipo de AutoMétrica
 """
 
-    cuerpo_html = f"""
-<!DOCTYPE html>
-<html lang="es">
-<head>
-  <meta charset="UTF-8">
-  <style>
-    body {{ font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; background-color: #f1f5f9; margin: 0; padding: 24px 12px; color: #1e293b; }}
-    .container {{ max-width: 560px; margin: 0 auto; background: #ffffff; border-radius: 16px; overflow: hidden; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06); border: 1px solid #e2e8f0; }}
-    .header {{ background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%); padding: 32px 24px; text-align: center; color: #ffffff; }}
-    .header-logo {{ font-size: 24px; font-weight: 800; }}
-    .header-logo span {{ color: #38bdf8; }}
-    .content {{ padding: 32px 28px; }}
-    .badge {{ display: inline-block; background: #e0f2fe; color: #0369a1; font-weight: 700; font-size: 13px; padding: 6px 14px; border-radius: 20px; }}
-    .card-info {{ background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 16px 20px; margin: 20px 0; }}
-    .footer {{ background: #f8fafc; padding: 20px; text-align: center; font-size: 12px; color: #94a3b8; }}
-  </style>
-</head>
-<body>
-  <div class="container">
-    <div class="header">
-      <div class="header-logo">Auto<span>Métrica</span></div>
-      <div>Actualización de tu Servicio</div>
-    </div>
-    <div class="content">
+    cuerpo_html = _envolver_email_html(
+        titulo=f"Actualización de Orden #{numero_orden} - AutoMétrica",
+        subtitulo_header="Actualización de tu Servicio",
+        contenido_html=f"""
       <span class="badge">Novedad de Taller</span>
       <h2 style="color: #0f172a; margin-top: 15px;">¡Hola, {nombre_cliente}!</h2>
       <p>Queremos informarte que se ha actualizado el estado de tu vehículo en el taller.</p>
-      
+
       <div class="card-info">
         <p><strong>N° de Orden:</strong> {numero_orden}</p>
         <p><strong>Vehículo:</strong> {vehiculo_info or 'Registrado en orden'}</p>
@@ -594,13 +474,7 @@ El equipo de AutoMétrica
       </div>
 
       <p style="font-size: 14px; color: #64748b;">Puedes ingresar a tu Portal de Cliente para ver fotos del vehículo, repuestos aplicados y el cronómetro de servicio.</p>
-    </div>
-    <div class="footer">
-      AutoMétrica &bull; Sistema Integral de Gestión de Talleres Automotrices
-    </div>
-  </div>
-</body>
-</html>
-"""
+        """,
+    )
     _despachar_en_segundo_plano(_procesar_envio_email, destinatario, asunto, cuerpo_html, cuerpo_texto)
 

@@ -99,11 +99,11 @@ class OrdenesService:
                 self.repo.db.add(mensaje_notif)
                 self.repo.db.commit()
 
-                # 3. Disparar correo electrónico de notificación al cliente si tiene email
-                if cliente_usuario and cliente_usuario.email:
+                # 3. Disparar correo electrónico de notificación al cliente si tiene correo
+                if cliente_usuario and cliente_usuario.correo:
                     from app.services.email_service import enviar_correo_notificacion_estado
                     enviar_correo_notificacion_estado(
-                        destinatario=cliente_usuario.email,
+                        destinatario=cliente_usuario.correo,
                         nombre_cliente=cliente_usuario.nombre_completo or "Cliente",
                         numero_orden=orden_actualizada.numero_orden,
                         nuevo_estado=nuevo_est,

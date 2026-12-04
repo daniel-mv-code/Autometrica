@@ -39,11 +39,15 @@ def get_all(db: Session, skip=0, limit=100, rol: Optional[str] = None):
     return [enriquecer_usuario_out(u) for u in usuarios]
 
 
-def get_by_id(db: Session, usuario_id: int):
+def _get_orm_by_id(db: Session, usuario_id: int) -> models.Usuario:
     u = db.query(models.Usuario).filter(models.Usuario.id == usuario_id).first()
     if u is None:
         raise exceptions.not_found("Usuario", usuario_id)
-    return enriquecer_usuario_out(u)
+    return u
+
+
+def get_by_id(db: Session, usuario_id: int):
+    return enriquecer_usuario_out(_get_orm_by_id(db, usuario_id))
 
 
 def get_by_correo(db: Session, correo: str):
@@ -191,7 +195,7 @@ def create(db: Session, data: schemas.UsuarioCreate):
 
 
 def update(db: Session, usuario_id: int, data: schemas.UsuarioUpdate):
-    u = get_by_id(db, usuario_id)
+    u = _get_orm_by_id(db, usuario_id)
     cambios = data.model_dump(exclude_unset=True)
     if "rol" in cambios:
         if cambios["rol"] not in roles_validos:
@@ -206,11 +210,11 @@ def update(db: Session, usuario_id: int, data: schemas.UsuarioUpdate):
         setattr(u, campo, cambios[campo])
     db.commit()
     db.refresh(u)
-    return u
+    return enriquecer_usuario_out(u)
 
 
 def delete(db: Session, usuario_id: int):
-    u = get_by_id(db, usuario_id)
+    u = _get_orm_by_id(db, usuario_id)
     db.delete(u)
     db.commit()
 

@@ -50,8 +50,8 @@ class Usuario(Base):
     )
 
     taller = relationship("Taller", back_populates="usuarios")
-    cliente = relationship("Cliente", back_populates="usuario", uselist=False)
-    mecanico = relationship("Mecanico", back_populates="usuario", uselist=False)
+    cliente = relationship("Cliente", back_populates="usuario", uselist=False, cascade="all, delete-orphan")
+    mecanico = relationship("Mecanico", back_populates="usuario", uselist=False, cascade="all, delete-orphan")
     historial_estados = relationship("HistorialEstado", back_populates="usuario")
     mensajes_enviados = relationship("Mensaje", back_populates="remitente")
 
@@ -167,8 +167,8 @@ class OrdenServicio(Base):
     cliente = relationship("Cliente", back_populates="ordenes_servicio")
     mecanico = relationship("Mecanico", back_populates="ordenes_servicio")
     tipo_reparacion = relationship("TipoReparacion", back_populates="ordenes_servicio")
-    repuestos = relationship("RepuestoOrden", back_populates="orden")
-    historial = relationship("HistorialEstado", back_populates="orden")
+    repuestos = relationship("RepuestoOrden", back_populates="orden", cascade="all, delete-orphan")
+    historial = relationship("HistorialEstado", back_populates="orden", cascade="all, delete-orphan")
     mensajes = relationship("Mensaje", back_populates="orden")
 
 

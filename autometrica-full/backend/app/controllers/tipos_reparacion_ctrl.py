@@ -22,11 +22,15 @@ def get_all(db: Session, skip=0, limit=100, taller_id: Optional[int] = None):
     return [enriquecer_tipo_out(t) for t in tipos]
 
 
-def get_by_id(db: Session, tipo_id: int):
+def _get_orm_by_id(db: Session, tipo_id: int) -> models.TipoReparacion:
     t = db.query(models.TipoReparacion).filter(models.TipoReparacion.id == tipo_id).first()
     if t is None:
         raise exceptions.not_found("TipoReparacion", tipo_id)
-    return enriquecer_tipo_out(t)
+    return t
+
+
+def get_by_id(db: Session, tipo_id: int):
+    return enriquecer_tipo_out(_get_orm_by_id(db, tipo_id))
 
 
 def create(db: Session, data: schemas.TipoReparacionCreate):
@@ -50,6 +54,6 @@ def update(db: Session, tipo_id: int, data: schemas.TipoReparacionUpdate):
 
 
 def delete(db: Session, tipo_id: int):
-    t = get_by_id(db, tipo_id)
+    t = _get_orm_by_id(db, tipo_id)
     db.delete(t)
     db.commit()

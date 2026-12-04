@@ -146,7 +146,7 @@ export default function Inventario() {
               Administra piezas de recambio, aceites, filtros, alertas de umbral mínimo y costos de reposición.
             </p>
           </div>
-          <button className="btn btn--primario" style={{ backgroundColor: '#0284c7', borderColor: '#0284c7' }} onClick={() => handleAbrirModal()}>
+          <button className="btn btn--primario" style={{ backgroundColor: '#0284c7', borderColor: '#0284c7' }} onClick={() => abrirModal()}>
             <i className="fa-solid fa-plus"></i> Registrar Nuevo Repuesto
           </button>
         </div>

@@ -9,5 +9,6 @@ bcrypt
 resend
 pyjwt
 pytest
+pytest-cov
 httpx
 python-docx

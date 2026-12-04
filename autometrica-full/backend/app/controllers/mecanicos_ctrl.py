@@ -23,11 +23,15 @@ def get_all(db: Session, skip=0, limit=100, taller_id: Optional[int] = None):
     return [enriquecer_mecanico_out(m) for m in mecanicos]
 
 
-def get_by_id(db: Session, mecanico_id: int):
+def _get_orm_by_id(db: Session, mecanico_id: int) -> models.Mecanico:
     m = db.query(models.Mecanico).filter(models.Mecanico.id == mecanico_id).first()
     if m is None:
         raise exceptions.not_found("Mecanico", mecanico_id)
-    return enriquecer_mecanico_out(m)
+    return m
+
+
+def get_by_id(db: Session, mecanico_id: int):
+    return enriquecer_mecanico_out(_get_orm_by_id(db, mecanico_id))
 
 
 def create(db: Session, data: schemas.MecanicoCreate):
@@ -50,16 +54,16 @@ def create(db: Session, data: schemas.MecanicoCreate):
 
 
 def update(db: Session, mecanico_id: int, data: schemas.MecanicoUpdate):
-    m = get_by_id(db, mecanico_id)
+    m = _get_orm_by_id(db, mecanico_id)
     cambios = data.model_dump(exclude_unset=True)
     for campo in cambios:
         setattr(m, campo, cambios[campo])
     db.commit()
     db.refresh(m)
-    return m
+    return enriquecer_mecanico_out(m)
 
 
 def delete(db: Session, mecanico_id: int):
-    m = get_by_id(db, mecanico_id)
+    m = _get_orm_by_id(db, mecanico_id)
     db.delete(m)
     db.commit()

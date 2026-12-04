@@ -11,6 +11,10 @@ venv/
 .venv/
 env/
 .pytest_cache/
+.coverage
+coverage.xml
+htmlcov/
+uploads/
 *.db
 *.sqlite3
 
@@ -18,7 +22,11 @@ env/
 node_modules/
 dist/
 dist-ssr/
+coverage/
 *.local
+
+# SonarScanner
+.scannerwork/
 
 # Logs
 npm-debug.log*

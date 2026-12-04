@@ -78,7 +78,7 @@ def subir_foto_orden(
             elif "webp" in header:
                 ext = ".webp"
         try:
-            contenido = base64.b64decode(datos)
+            contenido = base64.b64decode(datos, validate=True)
         except Exception:
             raise HTTPException(status_code=400, detail="Formato base64 de imagen inválido.")
 
