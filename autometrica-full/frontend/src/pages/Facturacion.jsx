@@ -102,14 +102,14 @@ export default function Facturacion() {
 
   // Cálculos dinámicos
   const subtotalPiezas = formPresupuesto.items.reduce((acc, it) => {
-    const cant = parseFloat(it.cantidad) || 0;
-    const prec = parseFloat(it.precio_unitario) || 0;
+    const cant = Number.parseFloat(it.cantidad) || 0;
+    const prec = Number.parseFloat(it.precio_unitario) || 0;
     return acc + (cant * prec);
   }, 0);
 
-  const subtotalManoObra = parseFloat(formPresupuesto.subtotal_mano_obra) || 0;
+  const subtotalManoObra = Number.parseFloat(formPresupuesto.subtotal_mano_obra) || 0;
   const subtotalBruto = subtotalPiezas + subtotalManoObra;
-  const descPct = parseFloat(formPresupuesto.descuento_porcentaje) || 0;
+  const descPct = Number.parseFloat(formPresupuesto.descuento_porcentaje) || 0;
   const descuentoMonto = (subtotalBruto * descPct) / 100;
   const totalCotizacion = subtotalBruto - descuentoMonto;
 
@@ -158,9 +158,9 @@ export default function Facturacion() {
     }
 
     const payload = {
-      orden_id: formPresupuesto.orden_id ? parseInt(formPresupuesto.orden_id) : null,
-      vehiculo_id: formPresupuesto.vehiculo_id ? parseInt(formPresupuesto.vehiculo_id) : null,
-      cliente_id: formPresupuesto.cliente_id ? parseInt(formPresupuesto.cliente_id) : (vehiculoModalInfo?.cliente_id || null),
+      orden_id: formPresupuesto.orden_id ? Number.parseInt(formPresupuesto.orden_id) : null,
+      vehiculo_id: formPresupuesto.vehiculo_id ? Number.parseInt(formPresupuesto.vehiculo_id) : null,
+      cliente_id: formPresupuesto.cliente_id ? Number.parseInt(formPresupuesto.cliente_id) : (vehiculoModalInfo?.cliente_id || null),
       taller_id: usuario?.taller_id || 1,
       mecanico_id: usuario?.mecanico_id || null,
       subtotal_mano_obra: subtotalManoObra,
@@ -172,8 +172,8 @@ export default function Facturacion() {
       observaciones: formPresupuesto.observaciones,
       items: formPresupuesto.items.map(it => ({
         nombre_pieza: it.nombre_pieza.trim() || 'Repuesto',
-        cantidad: parseInt(it.cantidad) || 1,
-        precio_unitario: parseFloat(it.precio_unitario) || 0,
+        cantidad: Number.parseInt(it.cantidad) || 1,
+        precio_unitario: Number.parseFloat(it.precio_unitario) || 0,
       })),
     };
 
@@ -243,7 +243,7 @@ export default function Facturacion() {
     }
   }
 
-  const vehiculoModalInfo = vehiculos.find(v => v.id === parseInt(formPresupuesto.vehiculo_id));
+  const vehiculoModalInfo = vehiculos.find(v => v.id === Number.parseInt(formPresupuesto.vehiculo_id));
 
   return (
     <PanelLayout titulo="Cotizaciones, Facturación & Cobros">
@@ -514,7 +514,7 @@ export default function Facturacion() {
                   required
                   value={formPresupuesto.vehiculo_id}
                   onChange={(e) => {
-                    const vId = parseInt(e.target.value);
+                    const vId = Number.parseInt(e.target.value);
                     const vObj = vehiculos.find(x => x.id === vId);
                     setFormPresupuesto({
                       ...formPresupuesto,
@@ -538,7 +538,7 @@ export default function Facturacion() {
                   id="presupuesto-cliente"
                   className="form-input"
                   value={formPresupuesto.cliente_id}
-                  onChange={(e) => setFormPresupuesto({ ...formPresupuesto, cliente_id: parseInt(e.target.value) })}
+                  onChange={(e) => setFormPresupuesto({ ...formPresupuesto, cliente_id: Number.parseInt(e.target.value) })}
                 >
                   <option value="">Seleccione cliente...</option>
                   {clientes.map(c => (
@@ -579,7 +579,7 @@ export default function Facturacion() {
                 </thead>
                 <tbody>
                   {formPresupuesto.items.map((item, index) => {
-                    const rowSubtotal = (parseFloat(item.cantidad) || 0) * (parseFloat(item.precio_unitario) || 0);
+                    const rowSubtotal = (Number.parseFloat(item.cantidad) || 0) * (Number.parseFloat(item.precio_unitario) || 0);
                     return (
                       <tr key={index}>
                         <td>
@@ -826,7 +826,7 @@ export default function Facturacion() {
                 className="form-input"
                 required
                 value={formPago.monto_pagado}
-                onChange={(e) => setFormPago({ ...formPago, monto_pagado: parseFloat(e.target.value) || 0 })}
+                onChange={(e) => setFormPago({ ...formPago, monto_pagado: Number.parseFloat(e.target.value) || 0 })}
               />
             </div>
             <div className="form-group">

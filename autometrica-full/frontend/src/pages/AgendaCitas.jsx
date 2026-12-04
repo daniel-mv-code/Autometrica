@@ -17,9 +17,9 @@ function formatearFechaLimpia(fechaStr) {
   try {
     const partes = fechaStr.split('-');
     if (partes.length === 3) {
-      const dia = parseInt(partes[2], 10);
-      const mesIndex = parseInt(partes[1], 10) - 1;
-      if (!isNaN(dia) && mesIndex >= 0 && mesIndex < 12) {
+      const dia = Number.parseInt(partes[2], 10);
+      const mesIndex = Number.parseInt(partes[1], 10) - 1;
+      if (!Number.isNaN(dia) && mesIndex >= 0 && mesIndex < 12) {
         return `${dia} de ${meses[mesIndex]}`;
       }
     }
@@ -109,8 +109,8 @@ export default function AgendaCitas() {
     try {
       await crearCita({
         ...form,
-        cliente_id: parseInt(form.cliente_id) || (clientes.length > 0 ? clientes[0].id : 1),
-        vehiculo_id: parseInt(form.vehiculo_id) || (vehiculos.length > 0 ? vehiculos[0].id : 1),
+        cliente_id: Number.parseInt(form.cliente_id) || (clientes.length > 0 ? clientes[0].id : 1),
+        vehiculo_id: Number.parseInt(form.vehiculo_id) || (vehiculos.length > 0 ? vehiculos[0].id : 1),
       });
       alert('Cita programada con éxito en la base de datos.');
       setModalAbierto(false);

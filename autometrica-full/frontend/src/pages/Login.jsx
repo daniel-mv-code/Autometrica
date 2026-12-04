@@ -47,7 +47,7 @@ export default function Login() {
     }
 
     try {
-      const selectedTallerNum = tallerId ? parseInt(tallerId) : null;
+      const selectedTallerNum = tallerId ? Number.parseInt(tallerId) : null;
       const user = await login(correo.trim(), password, selectedTallerNum, rolSeleccionado);
 
       // Redirección según el rol autenticado

@@ -295,25 +295,25 @@ export default function Inventario() {
               <label htmlFor="inv-cantidad">
                 Cantidad en Stock <span className="campo-obligatorio-asterisco">*</span>
               </label>
-              <input id="inv-cantidad" type="number" value={form.cantidad_stock} onChange={(e) => setForm({ ...form, cantidad_stock: parseInt(e.target.value) || 0 })} required />
+              <input id="inv-cantidad" type="number" value={form.cantidad_stock} onChange={(e) => setForm({ ...form, cantidad_stock: Number.parseInt(e.target.value) || 0 })} required />
             </div>
             <div className="form-group">
               <label htmlFor="inv-stock-minimo">
                 Stock Mínimo (Alerta) <span className="campo-obligatorio-asterisco">*</span>
               </label>
-              <input id="inv-stock-minimo" type="number" value={form.stock_minimo} onChange={(e) => setForm({ ...form, stock_minimo: parseInt(e.target.value) || 0 })} required />
+              <input id="inv-stock-minimo" type="number" value={form.stock_minimo} onChange={(e) => setForm({ ...form, stock_minimo: Number.parseInt(e.target.value) || 0 })} required />
             </div>
             <div className="form-group">
               <label htmlFor="inv-precio-compra">
                 Precio Compra ($) <span className="campo-obligatorio-asterisco">*</span>
               </label>
-              <input id="inv-precio-compra" type="number" value={form.precio_compra} onChange={(e) => setForm({ ...form, precio_compra: parseFloat(e.target.value) || 0 })} required />
+              <input id="inv-precio-compra" type="number" value={form.precio_compra} onChange={(e) => setForm({ ...form, precio_compra: Number.parseFloat(e.target.value) || 0 })} required />
             </div>
             <div className="form-group">
               <label htmlFor="inv-precio-venta">
                 Precio Venta ($) <span className="campo-obligatorio-asterisco">*</span>
               </label>
-              <input id="inv-precio-venta" type="number" value={form.precio_venta} onChange={(e) => setForm({ ...form, precio_venta: parseFloat(e.target.value) || 0 })} required />
+              <input id="inv-precio-venta" type="number" value={form.precio_venta} onChange={(e) => setForm({ ...form, precio_venta: Number.parseFloat(e.target.value) || 0 })} required />
             </div>
             <div className="form-actions">
               <button type="button" className="btn-secundario" onClick={() => setModalAbierto(false)}>Cancelar</button>

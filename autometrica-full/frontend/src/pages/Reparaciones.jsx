@@ -173,10 +173,10 @@ export default function Reparaciones() {
   }
 
   function handleVehiculoChange(vehId) {
-    const vSeleccionado = vehiculos.find(v => v.id === parseInt(vehId));
+    const vSeleccionado = vehiculos.find(v => v.id === Number.parseInt(vehId));
     setForm({
       ...form,
-      vehiculo_id: parseInt(vehId),
+      vehiculo_id: Number.parseInt(vehId),
       cliente_id: vSeleccionado ? vSeleccionado.cliente_id : (clientes[0]?.id || 1),
     });
   }
@@ -477,13 +477,13 @@ export default function Reparaciones() {
                 className="form-input"
                 required
                 value={form.costo_estimado}
-                onChange={(e) => setForm({ ...form, costo_estimado: parseFloat(e.target.value) || 0 })}
+                onChange={(e) => setForm({ ...form, costo_estimado: Number.parseFloat(e.target.value) || 0 })}
               />
             </div>
 
             <div className="form-group">
               <label htmlFor="modal_garantia">Garantía Ofrecida (Días)</label>
-              <input id="modal_garantia" type="number" className="form-input" value={form.garantia_dias} onChange={(e) => setForm({ ...form, garantia_dias: parseInt(e.target.value) || 0 })} />
+              <input id="modal_garantia" type="number" className="form-input" value={form.garantia_dias} onChange={(e) => setForm({ ...form, garantia_dias: Number.parseInt(e.target.value) || 0 })} />
             </div>
 
             <div className="form-group">

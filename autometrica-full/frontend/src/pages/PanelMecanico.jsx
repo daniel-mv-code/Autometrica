@@ -96,9 +96,9 @@ export default function PanelMecanico() {
       const datosAEnviar = {
         nombre: formServicio.nombre.trim(),
         descripcion: formServicio.descripcion.trim(),
-        precio_base: parseFloat(formServicio.precio_base) || 0,
-        tiempo_estimado_min: parseInt(formServicio.tiempo_estimado_min) || 60,
-        mecanico_id: formServicio.mecanico_id ? parseInt(formServicio.mecanico_id) : null,
+        precio_base: Number.parseFloat(formServicio.precio_base) || 0,
+        tiempo_estimado_min: Number.parseInt(formServicio.tiempo_estimado_min) || 60,
+        mecanico_id: formServicio.mecanico_id ? Number.parseInt(formServicio.mecanico_id) : null,
         taller_id: usuario?.taller_id || null,
       };
 

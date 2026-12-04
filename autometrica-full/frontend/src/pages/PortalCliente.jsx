@@ -75,7 +75,7 @@ export default function PortalCliente() {
         placa: nuevoVehiculo.placa.trim().toUpperCase(),
         marca: nuevoVehiculo.marca.trim(),
         modelo: nuevoVehiculo.modelo.trim(),
-        anio: parseInt(nuevoVehiculo.anio),
+        anio: Number.parseInt(nuevoVehiculo.anio),
         cliente_id: usuario?.cliente_id || usuario?.id || 1,
       });
       alert('¡Vehículo registrado con éxito en tu Garaje Digital!');
@@ -500,7 +500,7 @@ export default function PortalCliente() {
                   min="1950"
                   max={currentYear + 2}
                   value={nuevoVehiculo.anio}
-                  onChange={(e) => setNuevoVehiculo({ ...nuevoVehiculo, anio: parseInt(e.target.value) || currentYear })}
+                  onChange={(e) => setNuevoVehiculo({ ...nuevoVehiculo, anio: Number.parseInt(e.target.value) || currentYear })}
                 />
               </div>
 
@@ -524,7 +524,7 @@ export default function PortalCliente() {
                   className="form-input"
                   min="0"
                   value={nuevoVehiculo.kilometraje_actual}
-                  onChange={(e) => setNuevoVehiculo({ ...nuevoVehiculo, kilometraje_actual: parseInt(e.target.value) || 0 })}
+                  onChange={(e) => setNuevoVehiculo({ ...nuevoVehiculo, kilometraje_actual: Number.parseInt(e.target.value) || 0 })}
                 />
               </div>
             </div>
@@ -664,7 +664,7 @@ export default function PortalCliente() {
               <label htmlFor="portal-calif-estrellas">
                 Puntuación del Servicio (1 a 5 Estrellas) <span className="campo-obligatorio-asterisco">*</span>
               </label>
-              <select id="portal-calif-estrellas" value={estrellas} onChange={(e) => setEstrellas(parseInt(e.target.value))} className="form-input">
+              <select id="portal-calif-estrellas" value={estrellas} onChange={(e) => setEstrellas(Number.parseInt(e.target.value))} className="form-input">
                 <option value="5">⭐⭐⭐⭐⭐ 5 Estrellas (Excelente)</option>
                 <option value="4">⭐⭐⭐⭐ 4 Estrellas (Muy Bueno)</option>
                 <option value="3">⭐⭐⭐ 3 Estrellas (Aceptable)</option>

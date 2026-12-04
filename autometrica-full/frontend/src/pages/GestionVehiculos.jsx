@@ -76,9 +76,9 @@ export default function GestionVehiculos() {
         placa: form.placa.trim().toUpperCase(),
         marca: form.marca.trim(),
         modelo: form.modelo.trim(),
-        anio: parseInt(form.anio),
-        cliente_id: form.cliente_id ? parseInt(form.cliente_id) : 1,
-        kilometraje_actual: parseInt(form.kilometraje_actual) || 0,
+        anio: Number.parseInt(form.anio),
+        cliente_id: form.cliente_id ? Number.parseInt(form.cliente_id) : 1,
+        kilometraje_actual: Number.parseInt(form.kilometraje_actual) || 0,
       });
 
       const nuevo = res?.data || res;
@@ -317,7 +317,7 @@ export default function GestionVehiculos() {
                   min="1950"
                   max={currentYear + 2}
                   value={form.anio}
-                  onChange={(e) => setForm({ ...form, anio: parseInt(e.target.value) || currentYear })}
+                  onChange={(e) => setForm({ ...form, anio: Number.parseInt(e.target.value) || currentYear })}
                 />
               </div>
 
@@ -341,7 +341,7 @@ export default function GestionVehiculos() {
                   className="form-input"
                   min="0"
                   value={form.kilometraje_actual}
-                  onChange={(e) => setForm({ ...form, kilometraje_actual: parseInt(e.target.value) || 0 })}
+                  onChange={(e) => setForm({ ...form, kilometraje_actual: Number.parseInt(e.target.value) || 0 })}
                 />
               </div>
             </div>

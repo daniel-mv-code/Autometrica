@@ -32,7 +32,7 @@ export function validarPassword(password = '') {
 export function esCampoValido(valor) {
   if (valor === null || valor === undefined) return false;
   if (typeof valor === 'string') return valor.trim().length > 0;
-  if (typeof valor === 'number') return !isNaN(valor);
+  if (typeof valor === 'number') return !Number.isNaN(valor);
   if (typeof valor === 'boolean') return true;
   return true;
 }

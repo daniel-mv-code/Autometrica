@@ -176,7 +176,7 @@ export default function ServiciosCliente() {
           <form onSubmit={handleEnviarCalificacion}>
             <div className="form-group">
               <label htmlFor="serv-cli-estrellas">Puntuación del Servicio (1 a 5 Estrellas)</label>
-              <select id="serv-cli-estrellas" value={estrellas} onChange={(e) => setEstrellas(parseInt(e.target.value))} className="form-input">
+              <select id="serv-cli-estrellas" value={estrellas} onChange={(e) => setEstrellas(Number.parseInt(e.target.value))} className="form-input">
                 <option value="5">⭐⭐⭐⭐⭐ 5 Estrellas (Excelente)</option>
                 <option value="4">⭐⭐⭐⭐ 4 Estrellas (Muy Bueno)</option>
                 <option value="3">⭐⭐⭐ 3 Estrellas (Aceptable)</option>
