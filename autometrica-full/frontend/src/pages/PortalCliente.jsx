@@ -364,23 +364,49 @@ export default function PortalCliente() {
                           <th>N° Orden</th>
                           <th>Estado</th>
                           <th>Problema / Diagnóstico</th>
+                          <th>Fotos del Vehículo (RF19)</th>
                           <th>Calificar Servicio</th>
                         </tr>
                       </thead>
                       <tbody>
-                        {ordenes.map((o) => (
-                          <tr key={o.id || o.numero_orden}>
-                            <td><strong>{o.numero_orden}</strong></td>
-                            <td><span className="badge badge--reparacion">{o.estado}</span></td>
-                            <td>{o.descripcion_problema || o.diagnostico_tecnico || 'Mantenimiento de rutina'}</td>
-                            <td>
-                              <button className="btn btn--outline" style={{ padding: '4px 10px', fontSize: '0.8rem' }} onClick={() => abrirCalificacion(o)}>
-                                ⭐ Calificar (1-5 Estrellas)
-                              </button>
-                            </td>
-                          </tr>
-                        ))}
+                        {ordenes.map((o) => {
+                          const fotos = o.fotos_urls ? o.fotos_urls.split(',').filter(Boolean) : [];
+                          return (
+                            <tr key={o.id || o.numero_orden}>
+                              <td><strong>{o.numero_orden}</strong></td>
+                              <td><span className="badge badge--reparacion">{o.estado}</span></td>
+                              <td>{o.descripcion_problema || o.diagnostico_tecnico || 'Mantenimiento de rutina'}</td>
+                              <td>
+                                {fotos.length === 0 ? (
+                                  <span style={{ fontSize: '0.8rem', color: '#94a3b8' }}>Sin fotos adjuntas</span>
+                                ) : (
+                                  <div style={{ display: 'flex', gap: '6px', alignItems: 'center' }}>
+                                    {fotos.slice(0, 3).map((f, i) => (
+                                      <a key={i} href={f} target="_blank" rel="noreferrer" title={`Ver foto ${i + 1}`}>
+                                        <img
+                                          src={f}
+                                          alt={`Foto ${i + 1}`}
+                                          style={{ width: '38px', height: '38px', borderRadius: '6px', objectFit: 'cover', border: '1px solid #cbd5e1' }}
+                                          onError={(e) => { e.target.onerror = null; e.target.src = 'https://placehold.co/50?text=IMG'; }}
+                                        />
+                                      </a>
+                                    ))}
+                                    {fotos.length > 3 && (
+                                      <span style={{ fontSize: '0.75rem', color: '#64748b' }}>+{fotos.length - 3}</span>
+                                    )}
+                                  </div>
+                                )}
+                              </td>
+                              <td>
+                                <button className="btn btn--outline" style={{ padding: '4px 10px', fontSize: '0.8rem' }} onClick={() => abrirCalificacion(o)}>
+                                  ⭐ Calificar (1-5 Estrellas)
+                                </button>
+                              </td>
+                            </tr>
+                          );
+                        })}
                       </tbody>
+
                     </table>
                   </div>
                 )}

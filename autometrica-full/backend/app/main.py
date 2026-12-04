@@ -90,8 +90,16 @@ app.include_router(facturas.router, prefix=PREFIX)
 app.include_router(proveedores.router, prefix=PREFIX)
 app.include_router(audit_logs.router, prefix=PREFIX)
 
+# Montar carpeta pública para fotos del vehículo (RF19)
+import os
+from fastapi.staticfiles import StaticFiles
+uploads_path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "uploads")
+os.makedirs(uploads_path, exist_ok=True)
+app.mount("/uploads", StaticFiles(directory=uploads_path), name="uploads")
+
 
 @app.get("/")
+
 def root():
     return {"mensaje": "Autometrica API funcionando", "docs": "/docs"}
 

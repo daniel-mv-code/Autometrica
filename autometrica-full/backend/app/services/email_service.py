@@ -524,3 +524,80 @@ El equipo de AutoMétrica
 """
 
     _despachar_en_segundo_plano(_procesar_envio_email, destinatario, asunto, cuerpo_html, cuerpo_texto)
+
+
+# ==============================================================================
+# 3. NOTIFICACIÓN POR CAMBIO DE ESTADO DE ORDEN DE SERVICIO (RF21)
+# ==============================================================================
+
+def enviar_correo_notificacion_estado(
+    destinatario: str,
+    nombre_cliente: str,
+    numero_orden: str,
+    nuevo_estado: str,
+    vehiculo_info: str = "",
+    observacion: str = ""
+):
+    """Envía un correo al cliente notificándole la actualización del estado de su vehículo."""
+    asunto = f"🚗 [AutoMétrica] Tu vehículo está en estado: {nuevo_estado} (Orden #{numero_orden})"
+
+    cuerpo_texto = f"""
+Hola {nombre_cliente},
+
+Te informamos que tu vehículo {vehiculo_info} tiene una novedad en su orden de servicio #{numero_orden}.
+
+Nuevo Estado: {nuevo_estado}
+Detalle: {observacion or 'Tu orden continúa su proceso según lo programado por el taller.'}
+
+Puedes consultar el avance en tiempo real ingresando a tu portal de cliente en AutoMétrica.
+
+Atentamente,
+El equipo de AutoMétrica
+"""
+
+    cuerpo_html = f"""
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <style>
+    body {{ font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; background-color: #f1f5f9; margin: 0; padding: 24px 12px; color: #1e293b; }}
+    .container {{ max-width: 560px; margin: 0 auto; background: #ffffff; border-radius: 16px; overflow: hidden; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06); border: 1px solid #e2e8f0; }}
+    .header {{ background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%); padding: 32px 24px; text-align: center; color: #ffffff; }}
+    .header-logo {{ font-size: 24px; font-weight: 800; }}
+    .header-logo span {{ color: #38bdf8; }}
+    .content {{ padding: 32px 28px; }}
+    .badge {{ display: inline-block; background: #e0f2fe; color: #0369a1; font-weight: 700; font-size: 13px; padding: 6px 14px; border-radius: 20px; }}
+    .card-info {{ background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 16px 20px; margin: 20px 0; }}
+    .footer {{ background: #f8fafc; padding: 20px; text-align: center; font-size: 12px; color: #94a3b8; }}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div class="header-logo">Auto<span>Métrica</span></div>
+      <div>Actualización de tu Servicio</div>
+    </div>
+    <div class="content">
+      <span class="badge">Novedad de Taller</span>
+      <h2 style="color: #0f172a; margin-top: 15px;">¡Hola, {nombre_cliente}!</h2>
+      <p>Queremos informarte que se ha actualizado el estado de tu vehículo en el taller.</p>
+      
+      <div class="card-info">
+        <p><strong>N° de Orden:</strong> {numero_orden}</p>
+        <p><strong>Vehículo:</strong> {vehiculo_info or 'Registrado en orden'}</p>
+        <p><strong>Nuevo Estado:</strong> <span style="color: #0284c7; font-weight: bold;">{nuevo_estado}</span></p>
+        {f'<p><strong>Observación:</strong> {observacion}</p>' if observacion else ''}
+      </div>
+
+      <p style="font-size: 14px; color: #64748b;">Puedes ingresar a tu Portal de Cliente para ver fotos del vehículo, repuestos aplicados y el cronómetro de servicio.</p>
+    </div>
+    <div class="footer">
+      AutoMétrica &bull; Sistema Integral de Gestión de Talleres Automotrices
+    </div>
+  </div>
+</body>
+</html>
+"""
+    _despachar_en_segundo_plano(_procesar_envio_email, destinatario, asunto, cuerpo_html, cuerpo_texto)
+

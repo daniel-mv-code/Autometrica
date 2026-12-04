@@ -31,3 +31,25 @@ export const eliminarOrden = async (id) => {
   return res.data;
 };
 
+export const subirFotoOrden = async (id, archivo) => {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = async () => {
+      try {
+        const base64 = reader.result;
+        const res = await api.post(`/ordenes/${id}/fotos`, {
+          imagen_base64: base64,
+          nombre_archivo: archivo.name,
+        });
+        resolve(res.data);
+      } catch (err) {
+        reject(err);
+      }
+    };
+    reader.onerror = (error) => reject(error);
+    reader.readAsDataURL(archivo);
+  });
+};
+
+
+

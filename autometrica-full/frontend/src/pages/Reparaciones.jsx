@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import PanelLayout from '../components/PanelLayout';
 import Modal from '../components/Modal';
 import { useAuth } from '../context/AuthContext';
-import { getOrdenes, crearOrden, actualizarOrden } from '../services/ordenesService';
+import { getOrdenes, crearOrden, actualizarOrden, subirFotoOrden } from '../services/ordenesService';
 import { getVehiculos } from '../services/vehiculosService';
 import { getClientes } from '../services/clientesService';
 
@@ -31,7 +31,10 @@ export default function Reparaciones() {
   const [clientes, setClientes] = useState([]);
   const [cargando, setCargando] = useState(true);
   const [modalAbierto, setModalAbierto] = useState(false);
+  const [modalFotosOrden, setModalFotosOrden] = useState(null);
+  const [subiendoFoto, setSubiendoFoto] = useState(false);
   const [filtroEstado, setFiltroEstado] = useState('Todos');
+
 
   // Cronómetro en Vivo Reactivo (con segundero real cada 1s)
   const [ordenActivaId, setOrdenActivaId] = useState(null);
@@ -152,6 +155,23 @@ export default function Reparaciones() {
     }
   }
 
+  async function handleSubirFoto(e) {
+    const archivo = e.target.files?.[0];
+    if (!archivo || !modalFotosOrden) return;
+    setSubiendoFoto(true);
+    try {
+      const ordenActualizada = await subirFotoOrden(modalFotosOrden.id, archivo);
+      setModalFotosOrden(ordenActualizada);
+      setOrdenes(ordenes.map(o => o.id === ordenActualizada.id ? ordenActualizada : o));
+      alert('Foto subida y asociada a la orden con éxito.');
+    } catch (err) {
+      alert('Error al subir la fotografía: ' + (err.response?.data?.detail || err.message));
+    } finally {
+      setSubiendoFoto(false);
+      e.target.value = '';
+    }
+  }
+
   function handleVehiculoChange(vehId) {
     const vSeleccionado = vehiculos.find(v => v.id === parseInt(vehId));
     setForm({
@@ -160,6 +180,7 @@ export default function Reparaciones() {
       cliente_id: vSeleccionado ? vSeleccionado.cliente_id : (clientes[0]?.id || 1),
     });
   }
+
 
   function abrirModalNuevaOrden() {
     setForm({
@@ -319,12 +340,14 @@ export default function Reparaciones() {
                   <th>Costo Estimado</th>
                   <th>Estado Actual</th>
                   <th>Actualizar Estado</th>
+                  <th>Fotos (RF19)</th>
                 </tr>
               </thead>
               <tbody>
                 {ordenesFiltradas.map((o) => {
                   const veh = vehiculosMap[o.vehiculo_id];
                   const esLaOrdenActiva = ordenActivaId === o.id;
+                  const totalFotos = o.fotos_urls ? o.fotos_urls.split(',').filter(Boolean).length : 0;
 
                   return (
                     <tr key={o.id} style={esLaOrdenActiva ? { backgroundColor: '#f0fdf4' } : {}}>
@@ -389,9 +412,21 @@ export default function Reparaciones() {
                           <option value="Cancelado">Cancelado</option>
                         </select>
                       </td>
+                      <td>
+                        <button
+                          type="button"
+                          className="btn btn--sm btn--outline"
+                          style={{ fontSize: '0.8rem', padding: '4px 8px', borderColor: '#0284c7', color: '#0284c7' }}
+                          onClick={() => setModalFotosOrden(o)}
+                          title="Gestionar fotos de estado inicial, proceso y final"
+                        >
+                          📷 {totalFotos > 0 ? `${totalFotos} foto(s)` : '+ Adjuntar'}
+                        </button>
+                      </td>
                     </tr>
                   );
                 })}
+
               </tbody>
             </table>
           </div>
@@ -495,6 +530,69 @@ export default function Reparaciones() {
               <button type="submit" className="btn btn--primario">Crear Orden</button>
             </div>
           </form>
+        </Modal>
+      )}
+
+      {/* Modal Registro Fotográfico del Vehículo (RF19) */}
+      {modalFotosOrden && (
+        <Modal
+          titulo={`📷 Registro Fotográfico - Orden ${modalFotosOrden.numero_orden}`}
+          onClose={() => setModalFotosOrden(null)}
+        >
+          <div style={{ marginBottom: '16px' }}>
+            <p style={{ margin: '0 0 10px', fontSize: '0.9rem', color: '#475569' }}>
+              Asocia imágenes del estado inicial (ingreso), proceso de intervención y estado final de entrega del vehículo.
+            </p>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '12px', background: '#f8fafc', padding: '12px', borderRadius: '8px', border: '1px dashed #cbd5e1' }}>
+              <label className="btn btn--primario" style={{ cursor: 'pointer', margin: 0 }}>
+                {subiendoFoto ? 'Subiendo imagen...' : '＋ Subir Fotografía'}
+                <input
+                  type="file"
+                  accept="image/*"
+                  style={{ display: 'none' }}
+                  disabled={subiendoFoto}
+                  onChange={handleSubirFoto}
+                />
+              </label>
+              <span style={{ fontSize: '0.8rem', color: '#64748b' }}>
+                Formatos JPG, PNG, WEBP. Se almacena y sincroniza de forma segura en el servidor.
+              </span>
+            </div>
+          </div>
+
+          <div style={{ minHeight: '150px' }}>
+            {(!modalFotosOrden.fotos_urls || modalFotosOrden.fotos_urls.split(',').filter(Boolean).length === 0) ? (
+              <div style={{ textAlign: 'center', padding: '30px 10px', color: '#94a3b8' }}>
+                <i className="fa-regular fa-images" style={{ fontSize: '2.5rem', marginBottom: '8px', display: 'block' }}></i>
+                No hay fotografías registradas aún para esta orden de servicio.
+              </div>
+            ) : (
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(130px, 1fr))', gap: '12px' }}>
+                {modalFotosOrden.fotos_urls.split(',').filter(Boolean).map((url, idx) => (
+                  <div key={idx} style={{ position: 'relative', borderRadius: '8px', overflow: 'hidden', border: '1px solid #e2e8f0', boxShadow: '0 2px 4px rgba(0,0,0,0.05)' }}>
+                    <img
+                      src={url}
+                      alt={`Foto vehículo ${idx + 1}`}
+                      style={{ width: '100%', height: '110px', objectFit: 'cover', display: 'block' }}
+                      onError={(e) => {
+                        e.target.onerror = null;
+                        e.target.src = 'https://placehold.co/150x110?text=Foto+Vehiculo';
+                      }}
+                    />
+                    <div style={{ padding: '4px', textAlign: 'center', fontSize: '0.75rem', background: '#fff', color: '#334155' }}>
+                      Foto #{idx + 1}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+
+          <div className="modal__footer" style={{ marginTop: '20px' }}>
+            <button type="button" className="btn btn--outline" onClick={() => setModalFotosOrden(null)}>
+              Cerrar
+            </button>
+          </div>
         </Modal>
       )}
     </PanelLayout>
