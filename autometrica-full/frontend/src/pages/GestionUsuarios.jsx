@@ -194,10 +194,11 @@ export default function GestionUsuarios() {
           </div>
           <form onSubmit={handleSubmit} className="form-grid">
             <div className="form-group">
-              <label>
+              <label htmlFor="usuario-nombre">
                 Nombre Completo <span className="campo-obligatorio-asterisco">*</span>
               </label>
               <input
+                id="usuario-nombre"
                 type="text"
                 value={form.nombre_completo}
                 onChange={(e) => setForm({ ...form, nombre_completo: e.target.value })}
@@ -205,10 +206,11 @@ export default function GestionUsuarios() {
               />
             </div>
             <div className="form-group">
-              <label>
+              <label htmlFor="usuario-correo">
                 Correo Electrónico <span className="campo-obligatorio-asterisco">*</span>
               </label>
               <input
+                id="usuario-correo"
                 type="email"
                 value={form.correo}
                 onChange={(e) => setForm({ ...form, correo: e.target.value })}
@@ -216,10 +218,11 @@ export default function GestionUsuarios() {
               />
             </div>
             <div className="form-group">
-              <label>
+              <label htmlFor="usuario-password">
                 {usuarioEdicion ? 'Nueva Contraseña (dejar vacío para conservar)' : 'Contraseña Inicial'} {!usuarioEdicion && <span className="campo-obligatorio-asterisco">*</span>}
               </label>
               <input
+                id="usuario-password"
                 type="password"
                 placeholder={usuarioEdicion ? 'Opcional (8+ chars, mayús, minús, especial)' : 'Mínimo 8 caracteres, mayús, minús y especial'}
                 value={form.contrasena_hash}
@@ -231,18 +234,19 @@ export default function GestionUsuarios() {
               )}
             </div>
             <div className="form-group">
-              <label>
+              <label htmlFor="usuario-rol">
                 Rol de Usuario <span className="campo-obligatorio-asterisco">*</span>
               </label>
-              <select value={form.rol} onChange={(e) => setForm({ ...form, rol: e.target.value })}>
+              <select id="usuario-rol" value={form.rol} onChange={(e) => setForm({ ...form, rol: e.target.value })}>
                 <option value="mecanico">Mecánico / Técnico</option>
                 <option value="admin">Administrador General</option>
                 <option value="cliente">Cliente</option>
               </select>
             </div>
             <div className="form-group">
-              <label>Teléfono (opcional)</label>
+              <label htmlFor="usuario-telefono">Teléfono (opcional)</label>
               <input
+                id="usuario-telefono"
                 type="text"
                 placeholder="300 000 0000"
                 value={form.telefono}

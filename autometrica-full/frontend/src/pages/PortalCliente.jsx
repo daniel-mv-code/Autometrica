@@ -425,10 +425,11 @@ export default function PortalCliente() {
           <form onSubmit={handleGuardarVehiculo}>
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '14px' }}>
               <div className="form-group">
-                <label>
+                <label htmlFor="portal-veh-placa">
                   Placa del Vehículo <span className="campo-obligatorio-asterisco">*</span>
                 </label>
                 <input
+                  id="portal-veh-placa"
                   type="text"
                   className="form-input"
                   required
@@ -439,10 +440,11 @@ export default function PortalCliente() {
               </div>
 
               <div className="form-group">
-                <label>
+                <label htmlFor="portal-veh-tipo">
                   Tipo <span className="campo-obligatorio-asterisco">*</span>
                 </label>
                 <select
+                  id="portal-veh-tipo"
                   className="form-input"
                   value={nuevoVehiculo.tipo}
                   onChange={(e) => setNuevoVehiculo({ ...nuevoVehiculo, tipo: e.target.value })}
@@ -455,10 +457,11 @@ export default function PortalCliente() {
 
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '14px' }}>
               <div className="form-group">
-                <label>
+                <label htmlFor="portal-veh-marca">
                   Marca <span className="campo-obligatorio-asterisco">*</span>
                 </label>
                 <input
+                  id="portal-veh-marca"
                   type="text"
                   className="form-input"
                   required
@@ -469,10 +472,11 @@ export default function PortalCliente() {
               </div>
 
               <div className="form-group">
-                <label>
+                <label htmlFor="portal-veh-modelo">
                   Modelo <span className="campo-obligatorio-asterisco">*</span>
                 </label>
                 <input
+                  id="portal-veh-modelo"
                   type="text"
                   className="form-input"
                   required
@@ -485,10 +489,11 @@ export default function PortalCliente() {
 
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: '14px' }}>
               <div className="form-group">
-                <label>
+                <label htmlFor="portal-veh-anio">
                   Año <span className="campo-obligatorio-asterisco">*</span>
                 </label>
                 <input
+                  id="portal-veh-anio"
                   type="number"
                   className="form-input"
                   required
@@ -500,8 +505,9 @@ export default function PortalCliente() {
               </div>
 
               <div className="form-group">
-                <label>Color</label>
+                <label htmlFor="portal-veh-color">Color</label>
                 <input
+                  id="portal-veh-color"
                   type="text"
                   className="form-input"
                   placeholder="Ej: Blanco, Gris..."
@@ -511,8 +517,9 @@ export default function PortalCliente() {
               </div>
 
               <div className="form-group">
-                <label>Kilometraje Actual</label>
+                <label htmlFor="portal-veh-km">Kilometraje Actual</label>
                 <input
+                  id="portal-veh-km"
                   type="number"
                   className="form-input"
                   min="0"
@@ -654,10 +661,10 @@ export default function PortalCliente() {
           </div>
           <form onSubmit={handleEnviarCalificacion}>
             <div className="form-group">
-              <label>
+              <label htmlFor="portal-calif-estrellas">
                 Puntuación del Servicio (1 a 5 Estrellas) <span className="campo-obligatorio-asterisco">*</span>
               </label>
-              <select value={estrellas} onChange={(e) => setEstrellas(parseInt(e.target.value))} className="form-input">
+              <select id="portal-calif-estrellas" value={estrellas} onChange={(e) => setEstrellas(parseInt(e.target.value))} className="form-input">
                 <option value="5">⭐⭐⭐⭐⭐ 5 Estrellas (Excelente)</option>
                 <option value="4">⭐⭐⭐⭐ 4 Estrellas (Muy Bueno)</option>
                 <option value="3">⭐⭐⭐ 3 Estrellas (Aceptable)</option>
@@ -666,8 +673,9 @@ export default function PortalCliente() {
               </select>
             </div>
             <div className="form-group">
-              <label>Comentario o Retroalimentación (opcional)</label>
+              <label htmlFor="portal-calif-comentario">Comentario o Retroalimentación (opcional)</label>
               <textarea
+                id="portal-calif-comentario"
                 rows="3"
                 className="form-input"
                 placeholder="Escribe tus comentarios sobre la atención recibida..."

@@ -266,22 +266,22 @@ export default function Inventario() {
           </div>
           <form onSubmit={handleSubmit} className="form-grid">
             <div className="form-group">
-              <label>
+              <label htmlFor="inv-codigo">
                 Código Repuesto <span className="campo-obligatorio-asterisco">*</span>
               </label>
-              <input type="text" value={form.codigo} onChange={(e) => setForm({ ...form, codigo: e.target.value })} required />
+              <input id="inv-codigo" type="text" value={form.codigo} onChange={(e) => setForm({ ...form, codigo: e.target.value })} required />
             </div>
             <div className="form-group">
-              <label>
+              <label htmlFor="inv-nombre">
                 Nombre Repuesto <span className="campo-obligatorio-asterisco">*</span>
               </label>
-              <input type="text" value={form.nombre} onChange={(e) => setForm({ ...form, nombre: e.target.value })} required />
+              <input id="inv-nombre" type="text" value={form.nombre} onChange={(e) => setForm({ ...form, nombre: e.target.value })} required />
             </div>
             <div className="form-group">
-              <label>
+              <label htmlFor="inv-categoria">
                 Categoría <span className="campo-obligatorio-asterisco">*</span>
               </label>
-              <select value={form.categoria} onChange={(e) => setForm({ ...form, categoria: e.target.value })}>
+              <select id="inv-categoria" value={form.categoria} onChange={(e) => setForm({ ...form, categoria: e.target.value })}>
                 <option value="Frenos">Frenos</option>
                 <option value="Motor">Motor</option>
                 <option value="Suspensión">Suspensión</option>
@@ -292,28 +292,28 @@ export default function Inventario() {
               </select>
             </div>
             <div className="form-group">
-              <label>
+              <label htmlFor="inv-cantidad">
                 Cantidad en Stock <span className="campo-obligatorio-asterisco">*</span>
               </label>
-              <input type="number" value={form.cantidad_stock} onChange={(e) => setForm({ ...form, cantidad_stock: parseInt(e.target.value) || 0 })} required />
+              <input id="inv-cantidad" type="number" value={form.cantidad_stock} onChange={(e) => setForm({ ...form, cantidad_stock: parseInt(e.target.value) || 0 })} required />
             </div>
             <div className="form-group">
-              <label>
+              <label htmlFor="inv-stock-minimo">
                 Stock Mínimo (Alerta) <span className="campo-obligatorio-asterisco">*</span>
               </label>
-              <input type="number" value={form.stock_minimo} onChange={(e) => setForm({ ...form, stock_minimo: parseInt(e.target.value) || 0 })} required />
+              <input id="inv-stock-minimo" type="number" value={form.stock_minimo} onChange={(e) => setForm({ ...form, stock_minimo: parseInt(e.target.value) || 0 })} required />
             </div>
             <div className="form-group">
-              <label>
+              <label htmlFor="inv-precio-compra">
                 Precio Compra ($) <span className="campo-obligatorio-asterisco">*</span>
               </label>
-              <input type="number" value={form.precio_compra} onChange={(e) => setForm({ ...form, precio_compra: parseFloat(e.target.value) || 0 })} required />
+              <input id="inv-precio-compra" type="number" value={form.precio_compra} onChange={(e) => setForm({ ...form, precio_compra: parseFloat(e.target.value) || 0 })} required />
             </div>
             <div className="form-group">
-              <label>
+              <label htmlFor="inv-precio-venta">
                 Precio Venta ($) <span className="campo-obligatorio-asterisco">*</span>
               </label>
-              <input type="number" value={form.precio_venta} onChange={(e) => setForm({ ...form, precio_venta: parseFloat(e.target.value) || 0 })} required />
+              <input id="inv-precio-venta" type="number" value={form.precio_venta} onChange={(e) => setForm({ ...form, precio_venta: parseFloat(e.target.value) || 0 })} required />
             </div>
             <div className="form-actions">
               <button type="button" className="btn-secundario" onClick={() => setModalAbierto(false)}>Cancelar</button>

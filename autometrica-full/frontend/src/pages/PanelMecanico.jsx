@@ -464,10 +464,11 @@ export default function PanelMecanico() {
           </div>
           <form onSubmit={handleGuardarServicio}>
             <div className="form-group">
-              <label>
+              <label htmlFor="serv-nombre">
                 Nombre del Servicio o Reparación <span className="campo-obligatorio-asterisco">*</span>
               </label>
               <input
+                id="serv-nombre"
                 type="text"
                 className="form-input"
                 required
@@ -478,8 +479,9 @@ export default function PanelMecanico() {
             </div>
 
             <div className="form-group">
-              <label>Descripción de lo que Realiza el Taller</label>
+              <label htmlFor="serv-descripcion">Descripción de lo que Realiza el Taller</label>
               <textarea
+                id="serv-descripcion"
                 className="form-input"
                 rows="2"
                 placeholder="Detalle técnico de las tareas incluidas en este servicio..."
@@ -490,10 +492,11 @@ export default function PanelMecanico() {
 
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '14px' }}>
               <div className="form-group">
-                <label>
+                <label htmlFor="serv-precio-base">
                   Precio Base Estimado ($) <span className="campo-obligatorio-asterisco">*</span>
                 </label>
                 <input
+                  id="serv-precio-base"
                   type="number"
                   className="form-input"
                   required
@@ -505,10 +508,11 @@ export default function PanelMecanico() {
               </div>
 
               <div className="form-group">
-                <label>
+                <label htmlFor="serv-tiempo">
                   Tiempo Estimado (Minutos) <span className="campo-obligatorio-asterisco">*</span>
                 </label>
                 <input
+                  id="serv-tiempo"
                   type="number"
                   className="form-input"
                   required
@@ -520,8 +524,9 @@ export default function PanelMecanico() {
             </div>
 
             <div className="form-group">
-              <label>Mecánico Especialista Responsable del Servicio</label>
+              <label htmlFor="serv-mecanico">Mecánico Especialista Responsable del Servicio</label>
               <select
+                id="serv-mecanico"
                 className="form-input"
                 value={formServicio.mecanico_id}
                 onChange={(e) => setFormServicio({ ...formServicio, mecanico_id: e.target.value })}

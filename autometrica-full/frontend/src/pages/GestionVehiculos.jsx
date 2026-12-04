@@ -221,7 +221,7 @@ export default function GestionVehiculos() {
           </div>
           <form onSubmit={handleSubmit}>
             <div className="form-group">
-              <label>
+              <label htmlFor="vehiculo-cliente">
                 Propietario / Cliente <span className="campo-obligatorio-asterisco">*</span>
               </label>
               {clientes.length === 0 ? (
@@ -230,6 +230,7 @@ export default function GestionVehiculos() {
                 </div>
               ) : (
                 <select
+                  id="vehiculo-cliente"
                   className="form-input"
                   required
                   value={form.cliente_id}
@@ -246,10 +247,11 @@ export default function GestionVehiculos() {
 
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '14px' }}>
               <div className="form-group">
-                <label>
+                <label htmlFor="vehiculo-placa">
                   Placa <span className="campo-obligatorio-asterisco">*</span>
                 </label>
                 <input
+                  id="vehiculo-placa"
                   type="text"
                   className="form-input"
                   required
@@ -260,10 +262,10 @@ export default function GestionVehiculos() {
               </div>
 
               <div className="form-group">
-                <label>
+                <label htmlFor="vehiculo-tipo">
                   Tipo de Vehículo <span className="campo-obligatorio-asterisco">*</span>
                 </label>
-                <select className="form-input" value={form.tipo} onChange={(e) => setForm({ ...form, tipo: e.target.value })}>
+                <select id="vehiculo-tipo" className="form-input" value={form.tipo} onChange={(e) => setForm({ ...form, tipo: e.target.value })}>
                   <option value="carro">Carro / Automóvil</option>
                   <option value="moto">Motocicleta</option>
                 </select>
@@ -272,10 +274,11 @@ export default function GestionVehiculos() {
 
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '14px' }}>
               <div className="form-group">
-                <label>
+                <label htmlFor="vehiculo-marca">
                   Marca <span className="campo-obligatorio-asterisco">*</span>
                 </label>
                 <input
+                  id="vehiculo-marca"
                   type="text"
                   className="form-input"
                   required
@@ -286,10 +289,11 @@ export default function GestionVehiculos() {
               </div>
 
               <div className="form-group">
-                <label>
+                <label htmlFor="vehiculo-modelo">
                   Modelo <span className="campo-obligatorio-asterisco">*</span>
                 </label>
                 <input
+                  id="vehiculo-modelo"
                   type="text"
                   className="form-input"
                   required
@@ -302,10 +306,11 @@ export default function GestionVehiculos() {
 
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: '14px' }}>
               <div className="form-group">
-                <label>
+                <label htmlFor="vehiculo-anio">
                   Año <span className="campo-obligatorio-asterisco">*</span>
                 </label>
                 <input
+                  id="vehiculo-anio"
                   type="number"
                   className="form-input"
                   required
@@ -317,8 +322,9 @@ export default function GestionVehiculos() {
               </div>
 
               <div className="form-group">
-                <label>Color</label>
+                <label htmlFor="vehiculo-color">Color</label>
                 <input
+                  id="vehiculo-color"
                   type="text"
                   className="form-input"
                   placeholder="Ej: Rojo, Gris, Negro..."
@@ -328,8 +334,9 @@ export default function GestionVehiculos() {
               </div>
 
               <div className="form-group">
-                <label>Kilometraje (KM)</label>
+                <label htmlFor="vehiculo-kilometraje">Kilometraje (KM)</label>
                 <input
+                  id="vehiculo-kilometraje"
                   type="number"
                   className="form-input"
                   min="0"

@@ -337,10 +337,11 @@ export default function AgendaCitas() {
           </div>
           <form onSubmit={handleCrearCita} className="form-grid">
             <div className="form-group">
-              <label>
+              <label htmlFor="agenda-vehiculo">
                 Seleccionar Vehículo <span className="campo-obligatorio-asterisco">*</span>
               </label>
               <select
+                id="agenda-vehiculo"
                 className="form-input"
                 value={form.vehiculo_id}
                 onChange={(e) => setForm({ ...form, vehiculo_id: e.target.value })}
@@ -352,10 +353,11 @@ export default function AgendaCitas() {
               </select>
             </div>
             <div className="form-group">
-              <label>
+              <label htmlFor="agenda-fecha">
                 Fecha de la Cita <span className="campo-obligatorio-asterisco">*</span>
               </label>
               <input
+                id="agenda-fecha"
                 type="date"
                 className="form-input"
                 value={form.fecha_cita}
@@ -364,10 +366,11 @@ export default function AgendaCitas() {
               />
             </div>
             <div className="form-group">
-              <label>
+              <label htmlFor="agenda-hora">
                 Hora <span className="campo-obligatorio-asterisco">*</span>
               </label>
               <select
+                id="agenda-hora"
                 className="form-input"
                 value={form.hora_cita}
                 onChange={(e) => setForm({ ...form, hora_cita: e.target.value })}
@@ -380,10 +383,11 @@ export default function AgendaCitas() {
               </select>
             </div>
             <div className="form-group">
-              <label>
+              <label htmlFor="agenda-motivo">
                 Motivo <span className="campo-obligatorio-asterisco">*</span>
               </label>
               <input
+                id="agenda-motivo"
                 type="text"
                 className="form-input"
                 value={form.motivo}

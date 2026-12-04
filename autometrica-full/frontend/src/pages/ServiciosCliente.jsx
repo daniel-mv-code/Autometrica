@@ -175,8 +175,8 @@ export default function ServiciosCliente() {
         <Modal titulo={`Calificar Servicio - ${ordenCalificar.numero_orden}`} onClose={() => setModalCalificacion(false)}>
           <form onSubmit={handleEnviarCalificacion}>
             <div className="form-group">
-              <label>Puntuación del Servicio (1 a 5 Estrellas)</label>
-              <select value={estrellas} onChange={(e) => setEstrellas(parseInt(e.target.value))} className="form-input">
+              <label htmlFor="serv-cli-estrellas">Puntuación del Servicio (1 a 5 Estrellas)</label>
+              <select id="serv-cli-estrellas" value={estrellas} onChange={(e) => setEstrellas(parseInt(e.target.value))} className="form-input">
                 <option value="5">⭐⭐⭐⭐⭐ 5 Estrellas (Excelente)</option>
                 <option value="4">⭐⭐⭐⭐ 4 Estrellas (Muy Bueno)</option>
                 <option value="3">⭐⭐⭐ 3 Estrellas (Aceptable)</option>
@@ -185,8 +185,9 @@ export default function ServiciosCliente() {
               </select>
             </div>
             <div className="form-group">
-              <label>Comentarios sobre el trabajo realizado</label>
+              <label htmlFor="serv-cli-comentario">Comentarios sobre el trabajo realizado</label>
               <textarea
+                id="serv-cli-comentario"
                 rows="3"
                 className="form-input"
                 placeholder="Escribe tu opinión sobre el tiempo de entrega, atención y calidad..."

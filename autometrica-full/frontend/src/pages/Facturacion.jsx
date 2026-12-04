@@ -505,10 +505,11 @@ export default function Facturacion() {
             {/* Vehículo y Cliente */}
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '14px', marginBottom: '14px' }}>
               <div className="form-group">
-                <label>
+                <label htmlFor="presupuesto-vehiculo">
                   Vehículo del Cliente <span className="campo-obligatorio-asterisco">*</span>
                 </label>
                 <select
+                  id="presupuesto-vehiculo"
                   className="form-input"
                   required
                   value={formPresupuesto.vehiculo_id}
@@ -532,8 +533,9 @@ export default function Facturacion() {
               </div>
 
               <div className="form-group">
-                <label>Cliente Propietario</label>
+                <label htmlFor="presupuesto-cliente">Cliente Propietario</label>
                 <select
+                  id="presupuesto-cliente"
                   className="form-input"
                   value={formPresupuesto.cliente_id}
                   onChange={(e) => setFormPresupuesto({ ...formPresupuesto, cliente_id: parseInt(e.target.value) })}
@@ -639,10 +641,11 @@ export default function Facturacion() {
             {/* Mano de Obra y Descuento */}
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '14px' }}>
               <div className="form-group">
-                <label>
+                <label htmlFor="presupuesto-mano-obra">
                   Mano de Obra del Mecánico ($) <span className="campo-obligatorio-asterisco">*</span>
                 </label>
                 <input
+                  id="presupuesto-mano-obra"
                   type="number"
                   className="form-input"
                   required
@@ -654,8 +657,9 @@ export default function Facturacion() {
               </div>
 
               <div className="form-group">
-                <label>Descuento Comercial (%)</label>
+                <label htmlFor="presupuesto-descuento">Descuento Comercial (%)</label>
                 <input
+                  id="presupuesto-descuento"
                   type="number"
                   className="form-input"
                   min="0"
@@ -667,8 +671,9 @@ export default function Facturacion() {
             </div>
 
             <div className="form-group">
-              <label>Observaciones o Recomendaciones Técnicas</label>
+              <label htmlFor="presupuesto-observaciones">Observaciones o Recomendaciones Técnicas</label>
               <textarea
+                id="presupuesto-observaciones"
                 className="form-input"
                 rows="2"
                 placeholder="Observaciones para el cliente respecto a las piezas a sustituir..."
@@ -814,8 +819,9 @@ export default function Facturacion() {
         <Modal titulo={`Registrar Pago - ${facturaSeleccionada.numero_factura}`} onClose={() => setModalPago(false)}>
           <form onSubmit={handleRegistrarPago}>
             <div className="form-group">
-              <label>Monto Pagado ($)</label>
+              <label htmlFor="pago-monto">Monto Pagado ($)</label>
               <input
+                id="pago-monto"
                 type="number"
                 className="form-input"
                 required
@@ -824,8 +830,9 @@ export default function Facturacion() {
               />
             </div>
             <div className="form-group">
-              <label>Método de Pago</label>
+              <label htmlFor="pago-metodo">Método de Pago</label>
               <select
+                id="pago-metodo"
                 className="form-input"
                 value={formPago.metodo_pago}
                 onChange={(e) => setFormPago({ ...formPago, metodo_pago: e.target.value })}

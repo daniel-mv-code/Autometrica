@@ -234,10 +234,11 @@ export default function CitasCliente() {
           </div>
           <form onSubmit={handleSubmit} className="form-grid">
             <div className="form-group">
-              <label>
+              <label htmlFor="cita-cliente-vehiculo">
                 Seleccionar Vehículo <span className="campo-obligatorio-asterisco">*</span>
               </label>
               <select
+                id="cita-cliente-vehiculo"
                 className="form-input"
                 value={form.vehiculo_id}
                 onChange={(e) => setForm({ ...form, vehiculo_id: e.target.value })}
@@ -255,10 +256,11 @@ export default function CitasCliente() {
               </select>
             </div>
             <div className="form-group">
-              <label>
+              <label htmlFor="cita-cliente-fecha">
                 Fecha de la Cita <span className="campo-obligatorio-asterisco">*</span>
               </label>
               <input
+                id="cita-cliente-fecha"
                 type="date"
                 className="form-input"
                 value={form.fecha_cita}
@@ -267,10 +269,11 @@ export default function CitasCliente() {
               />
             </div>
             <div className="form-group">
-              <label>
+              <label htmlFor="cita-cliente-hora">
                 Hora Deseada <span className="campo-obligatorio-asterisco">*</span>
               </label>
               <select
+                id="cita-cliente-hora"
                 className="form-input"
                 value={form.hora_cita}
                 onChange={(e) => setForm({ ...form, hora_cita: e.target.value })}
@@ -283,10 +286,11 @@ export default function CitasCliente() {
               </select>
             </div>
             <div className="form-group">
-              <label>
+              <label htmlFor="cita-cliente-motivo">
                 Motivo o Servicio Requerido <span className="campo-obligatorio-asterisco">*</span>
               </label>
               <input
+                id="cita-cliente-motivo"
                 type="text"
                 className="form-input"
                 value={form.motivo}

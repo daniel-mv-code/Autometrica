@@ -156,10 +156,11 @@ export default function Proveedores() {
           </div>
           <form onSubmit={handleSubmit} className="form-grid">
             <div className="form-group">
-              <label>
+              <label htmlFor="prov-nombre">
                 Nombre / Empresa Proveedora <span className="campo-obligatorio-asterisco">*</span>
               </label>
               <input
+                id="prov-nombre"
                 type="text"
                 value={form.nombre}
                 onChange={(e) => setForm({ ...form, nombre: e.target.value })}
@@ -167,10 +168,11 @@ export default function Proveedores() {
               />
             </div>
             <div className="form-group">
-              <label>
+              <label htmlFor="prov-nit">
                 NIT / Identificación Fiscal <span className="campo-obligatorio-asterisco">*</span>
               </label>
               <input
+                id="prov-nit"
                 type="text"
                 value={form.nit}
                 onChange={(e) => setForm({ ...form, nit: e.target.value })}
@@ -178,10 +180,11 @@ export default function Proveedores() {
               />
             </div>
             <div className="form-group">
-              <label>
+              <label htmlFor="prov-contacto">
                 Persona de Contacto <span className="campo-obligatorio-asterisco">*</span>
               </label>
               <input
+                id="prov-contacto"
                 type="text"
                 value={form.contacto_nombre}
                 onChange={(e) => setForm({ ...form, contacto_nombre: e.target.value })}
@@ -189,10 +192,11 @@ export default function Proveedores() {
               />
             </div>
             <div className="form-group">
-              <label>
+              <label htmlFor="prov-telefono">
                 Teléfono de Contacto <span className="campo-obligatorio-asterisco">*</span>
               </label>
               <input
+                id="prov-telefono"
                 type="text"
                 value={form.telefono}
                 onChange={(e) => setForm({ ...form, telefono: e.target.value })}
@@ -200,16 +204,18 @@ export default function Proveedores() {
               />
             </div>
             <div className="form-group">
-              <label>Correo Electrónico (opcional)</label>
+              <label htmlFor="prov-correo">Correo Electrónico (opcional)</label>
               <input
+                id="prov-correo"
                 type="email"
                 value={form.correo}
                 onChange={(e) => setForm({ ...form, correo: e.target.value })}
               />
             </div>
             <div className="form-group">
-              <label>Dirección Física (opcional)</label>
+              <label htmlFor="prov-direccion">Dirección Física (opcional)</label>
               <input
+                id="prov-direccion"
                 type="text"
                 value={form.direccion}
                 onChange={(e) => setForm({ ...form, direccion: e.target.value })}
